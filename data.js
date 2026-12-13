@@ -2,47 +2,138 @@ window.NEURO = {
  "topics": [
   {
    "id": "coma",
-   "name": "Coma"
+   "name": "Coma",
+   "b": "neuro"
   },
   {
    "id": "stroke",
-   "name": "Stroke"
+   "name": "Stroke",
+   "b": "neuro"
   },
   {
    "id": "ms",
-   "name": "MS & demyelination"
+   "name": "MS & demyelination",
+   "b": "neuro"
   },
   {
    "id": "cord",
-   "name": "Spinal cord"
+   "name": "Spinal cord",
+   "b": "neuro"
   },
   {
    "id": "epilepsy",
-   "name": "Epilepsy"
+   "name": "Epilepsy",
+   "b": "neuro"
   },
   {
    "id": "headache",
-   "name": "Headache & CSF"
+   "name": "Headache & CSF",
+   "b": "neuro"
   },
   {
    "id": "movement",
-   "name": "Movement disorders"
+   "name": "Movement disorders",
+   "b": "neuro"
   },
   {
    "id": "approach",
-   "name": "Approach & localization"
+   "name": "Approach & localization",
+   "b": "neuro"
   },
   {
    "id": "mg",
-   "name": "Myasthenia & NMJ"
+   "name": "Myasthenia & NMJ",
+   "b": "neuro"
   },
   {
    "id": "nerve",
-   "name": "Peripheral nerve"
+   "name": "Peripheral nerve",
+   "b": "neuro"
   },
   {
    "id": "muscle",
-   "name": "Muscle & motor neuron"
+   "name": "Muscle & motor neuron",
+   "b": "neuro"
+  },
+  {
+   "id": "bedsore",
+   "name": "Pressure sores",
+   "b": "physical"
+  },
+  {
+   "id": "dvt",
+   "name": "DVT",
+   "b": "physical"
+  },
+  {
+   "id": "bedridden",
+   "name": "Bed rest complications",
+   "b": "physical"
+  },
+  {
+   "id": "bowelbladder",
+   "name": "Bowel & bladder",
+   "b": "physical"
+  },
+  {
+   "id": "rheum",
+   "name": "Rheumatic rehab",
+   "b": "physical"
+  },
+  {
+   "id": "neurorehab",
+   "name": "Neuro rehabilitation",
+   "b": "physical"
+  },
+  {
+   "id": "modalities",
+   "name": "Modalities & exercises",
+   "b": "physical"
+  },
+  {
+   "id": "pain",
+   "name": "Pain management",
+   "b": "physical"
+  },
+  {
+   "id": "g-aging",
+   "name": "Ageing & CGA",
+   "b": "geriatric"
+  },
+  {
+   "id": "g-ui",
+   "name": "Urinary incontinence",
+   "b": "geriatric"
+  },
+  {
+   "id": "g-pi",
+   "name": "Pressure injuries",
+   "b": "geriatric"
+  },
+  {
+   "id": "g-falls",
+   "name": "Falls",
+   "b": "geriatric"
+  },
+  {
+   "id": "g-osteo",
+   "name": "Osteoporosis",
+   "b": "geriatric"
+  },
+  {
+   "id": "g-delirium",
+   "name": "Delirium",
+   "b": "geriatric"
+  },
+  {
+   "id": "g-dementia",
+   "name": "Dementia",
+   "b": "geriatric"
+  },
+  {
+   "id": "g-atypical",
+   "name": "Atypical presentation",
+   "b": "geriatric"
   }
  ],
  "mcq": [
@@ -2580,6 +2671,2814 @@ window.NEURO = {
    ],
    "a": 2,
    "w": "SMA is a mutation in the SMN1 gene (survival of motor neuron gene) causing progressive weakness and wasting, autosomal recessive, with the number of SMN2 genes partially compensating for SMN1 loss. Types 0-4 are classified by age of onset and maximum motor function achieved."
+  },
+  {
+   "i": "p001",
+   "t": "bedsore",
+   "q": "A pressure sore is best defined as:",
+   "o": [
+    "A diffuse allergic skin reaction",
+    "A superficial fungal infection of the skin",
+    "An area of venous engorgement only",
+    "A localized area of cellular necrosis"
+   ],
+   "a": 3,
+   "w": "A bed sore is a localized area of cellular necrosis."
+  },
+  {
+   "i": "p002",
+   "t": "bedsore",
+   "q": "The aetiology of a pressure sore is:",
+   "o": [
+    "Increased pressure over a bony prominence",
+    "Prolonged exposure to sunlight",
+    "A dietary deficiency of iron",
+    "Reduced sweating of the skin"
+   ],
+   "a": 0,
+   "w": "Increased pressure over a bony prominence occludes the blood supply to the superficial layers of the skin; shear forces (friction) also occlude blood vessels."
+  },
+  {
+   "i": "p003",
+   "t": "bedsore",
+   "q": "Which two factors are listed as risk factors for bed sores?",
+   "o": [
+    "Hypertension and anaemia",
+    "Malnutrition and dehydration",
+    "Obesity and diabetes",
+    "Smoking and alcohol"
+   ],
+   "a": 1,
+   "w": "The lecture names the malnourished and dehydrated patient as the risk factor."
+  },
+  {
+   "i": "p004",
+   "t": "bedsore",
+   "q": "Shear forces contribute to pressure sores because they:",
+   "o": [
+    "Thicken the epidermis",
+    "Reduce local temperature",
+    "Occlude blood vessels",
+    "Increase skin pigmentation"
+   ],
+   "a": 2,
+   "w": "Shear forces (friction) occlude blood vessels, adding to the effect of pressure."
+  },
+  {
+   "i": "p005",
+   "t": "bedsore",
+   "q": "Stage 1 and stage 2 pressure ulcers are generally managed:",
+   "o": [
+    "With skin grafting",
+    "With amputation",
+    "With flap reconstruction",
+    "Non-operatively"
+   ],
+   "a": 3,
+   "w": "Non-operative management is generally considered for a stage 1 or 2 ulcer. Patients with stage 3 and stage 4 ulcers should be considered for operative management, skin grafting."
+  },
+  {
+   "i": "p006",
+   "t": "bedsore",
+   "q": "Which patient should be considered for operative management with skin grafting?",
+   "o": [
+    "Stage 3 and stage 4 pressure ulcers",
+    "Stage 1 ulcers only",
+    "Any ulcer with redness",
+    "Stage 2 ulcers only"
+   ],
+   "a": 0,
+   "w": "Stage 3 and stage 4 pressure ulcers are the ones considered for operative management."
+  },
+  {
+   "i": "p007",
+   "t": "bedsore",
+   "q": "Which of the following is part of the non-operative management of a pressure ulcer?",
+   "o": [
+    "Systemic steroids",
+    "Pressure offloading with enzymatic debridement and adequate dressings",
+    "Immediate surgical release",
+    "Radiotherapy"
+   ],
+   "a": 1,
+   "w": "Non-operative management: pressure offloading, enzymatic wound debridement, wound cover with adequate dressings, antibiotic cover, and proper hydration and nutrition."
+  },
+  {
+   "i": "p008",
+   "t": "bedsore",
+   "q": "How often should a bedridden patient be turned to help prevent pressure sores?",
+   "o": [
+    "Once a day",
+    "Every 15 minutes",
+    "Every 2 hours",
+    "Every 8 hours"
+   ],
+   "a": 2,
+   "w": "Prevention includes routine skin inspection, avoiding friction and shear forces, turning in bed every 2 hours with proper positioning, pressure relief devices (air or water mattress), weight shifting, adequate hydration and nutrition, and devices that help increase mobility."
+  },
+  {
+   "i": "p009",
+   "t": "bedsore",
+   "q": "Which device is used for pressure relief in a bedridden patient?",
+   "o": [
+    "A rigid wooden board",
+    "A firm sandbag under the sacrum",
+    "A tight abdominal binder",
+    "An air or water mattress"
+   ],
+   "a": 3,
+   "w": "Pressure relief devices such as an air or water mattress are part of prevention."
+  },
+  {
+   "i": "p010",
+   "t": "bedsore",
+   "q": "Which measure is NOT part of pressure sore prevention?",
+   "o": [
+    "Keeping the patient still to let the skin rest",
+    "Routine skin inspection and assessment",
+    "Weight shifting",
+    "Adequate hydration and nutrition"
+   ],
+   "a": 0,
+   "w": "Prevention relies on skin inspection, avoiding friction and shear, turning every 2 hours with proper positioning, pressure relief devices, weight shifting, hydration and nutrition, and devices that increase mobility. Keeping the patient still is the opposite of that."
+  },
+  {
+   "i": "p011",
+   "t": "bedsore",
+   "q": "Bed rest complications are described in the lecture as:",
+   "o": [
+    "Purely psychological",
+    "Common, vital, avoidable and curable",
+    "Rare and unavoidable",
+    "Only seen in surgical patients"
+   ],
+   "a": 1,
+   "w": "The lecture states bed rest complications are common, vital, avoidable and curable."
+  },
+  {
+   "i": "p012",
+   "t": "bedsore",
+   "q": "Causes of immobility are classified as:",
+   "o": [
+    "Acute, subacute and chronic",
+    "Local, regional and systemic",
+    "Physical, psychological and environmental",
+    "Congenital, acquired and iatrogenic"
+   ],
+   "a": 2,
+   "w": "Causes of immobility are physical, psychological and environmental."
+  },
+  {
+   "i": "p013",
+   "t": "bedsore",
+   "q": "A bedridden patient is defined as a patient who:",
+   "o": [
+    "Has any chronic disease",
+    "Cannot walk more than 100 metres",
+    "Is unconscious",
+    "Has to stay in bed for a prolonged period of time"
+   ],
+   "a": 3,
+   "w": "A bedridden patient is one who has to stay in bed for a prolonged period of time."
+  },
+  {
+   "i": "p014",
+   "t": "bedsore",
+   "q": "Which is a secondary complication of neurological injury listed in the rehabilitation lecture?",
+   "o": [
+    "Heterotopic ossification",
+    "Hyperthyroidism",
+    "Nephrotic syndrome",
+    "Peptic ulcer"
+   ],
+   "a": 0,
+   "w": "Secondary complications listed include limb contractures, heterotopic ossification, bed sores, spinal deformities, bowel and bladder difficulties, respiratory infections, nutritional compromise, pain and psychosocial issues."
+  },
+  {
+   "i": "p015",
+   "t": "bedsore",
+   "q": "Skin problems in a neurological patient with bowel and bladder dysfunction are usually due to:",
+   "o": [
+    "Low humidity",
+    "Incontinence",
+    "Poor lighting",
+    "Sun exposure"
+   ],
+   "a": 1,
+   "w": "Skin problems due to incontinence are listed among the presentations of bowel and bladder dysfunction."
+  },
+  {
+   "i": "p020",
+   "t": "dvt",
+   "q": "The commonest site of deep venous thrombosis is:",
+   "o": [
+    "The popliteal vein",
+    "The inferior vena cava",
+    "The calf veins",
+    "The femoral vein"
+   ],
+   "a": 2,
+   "w": "The commonest site is the calf veins. In stroke patients DVT occurs commonly in the first week of immobilization."
+  },
+  {
+   "i": "p021",
+   "t": "dvt",
+   "q": "In stroke patients, DVT occurs commonly:",
+   "o": [
+    "After six months",
+    "Only after surgery",
+    "Only with anticoagulation",
+    "In the first week of immobilization"
+   ],
+   "a": 3,
+   "w": "In stroke patients it occurs commonly in the first week of immobilization."
+  },
+  {
+   "i": "p022",
+   "t": "dvt",
+   "q": "The life-threatening complication of DVT is:",
+   "o": [
+    "Pulmonary embolism",
+    "Cellulitis",
+    "Osteomyelitis",
+    "Compartment syndrome"
+   ],
+   "a": 0,
+   "w": "DVT can result in the life-threatening complication of pulmonary embolism."
+  },
+  {
+   "i": "p023",
+   "t": "dvt",
+   "q": "Treatment of an established DVT includes:",
+   "o": [
+    "Bed rest for six weeks",
+    "Full dose heparin (LMWH) or direct oral anticoagulants",
+    "Aspirin alone",
+    "Prophylactic stockings alone"
+   ],
+   "a": 1,
+   "w": "Treatment: full dose heparin (LMWH) and direct oral anticoagulants (DOACs), with thrombolytics reserved for more serious DVT or PE or when other medication fails, plus catheter-directed extraction, stenting or mechanical thrombectomy."
+  },
+  {
+   "i": "p024",
+   "t": "dvt",
+   "q": "Thrombolytics (clot busters) in DVT are reserved for:",
+   "o": [
+    "Patients who cannot walk",
+    "Routine prophylaxis",
+    "More serious types of DVT or PE, or when other medication is not working",
+    "Every patient with calf vein thrombosis"
+   ],
+   "a": 2,
+   "w": "Clot busters are reserved for more serious types of DVT or PE, or if other medications are not working."
+  },
+  {
+   "i": "p025",
+   "t": "dvt",
+   "q": "An inferior vena cava filter is used when:",
+   "o": [
+    "The patient refuses compression stockings",
+    "The clot is in the calf only",
+    "The patient is mobile",
+    "The patient cannot take medicines that thin the blood"
+   ],
+   "a": 3,
+   "w": "A filter may be placed into a large vein, the vena cava, when the patient cannot take blood thinners, to prevent pulmonary embolism."
+  },
+  {
+   "i": "p026",
+   "t": "dvt",
+   "q": "After DVT treatment is started, the limb is rested for:",
+   "o": [
+    "Two to three days",
+    "Two to three weeks",
+    "Two to three hours",
+    "Until the clot disappears on ultrasound"
+   ],
+   "a": 0,
+   "w": "The lecture includes resting the limb for two to three days, and treatment continued till the INR is doubled."
+  },
+  {
+   "i": "p027",
+   "t": "dvt",
+   "q": "The prophylactic dose of subcutaneous heparin given in the lecture is:",
+   "o": [
+    "10 000 IU four times a day",
+    "5000 IU twice a day",
+    "20 000 IU once a day",
+    "1000 IU weekly"
+   ],
+   "a": 1,
+   "w": "Prevention includes low dose subcutaneous heparin 5000 IU twice a day; oral factor Xa inhibitors such as rivaroxaban are approved for DVT prophylaxis."
+  },
+  {
+   "i": "p028",
+   "t": "dvt",
+   "q": "Which of the following is part of DVT prevention in a bedridden patient?",
+   "o": [
+    "Keeping the legs dependent",
+    "Fluid restriction",
+    "Early mobilization, active exercise and elastic leg wrapping",
+    "Prolonged bed rest"
+   ],
+   "a": 2,
+   "w": "Prevention: early mobilization, active exercise, elastic leg wrapping, external intermittent leg compression, low dose subcutaneous heparin, and oral factor Xa inhibitors such as rivaroxaban."
+  },
+  {
+   "i": "p029",
+   "t": "dvt",
+   "q": "External intermittent leg compression prevents DVT by:",
+   "o": [
+    "Cooling the limb",
+    "Reducing muscle bulk",
+    "Blocking arterial flow",
+    "Improving venous return from the legs"
+   ],
+   "a": 3,
+   "w": "External intermittent leg compression is listed among the preventive measures alongside elastic wrapping and early mobilization."
+  },
+  {
+   "i": "p030",
+   "t": "dvt",
+   "q": "Which drug is approved for DVT prophylaxis as an oral factor Xa inhibitor?",
+   "o": [
+    "Rivaroxaban",
+    "Warfarin",
+    "Streptokinase",
+    "Heparin"
+   ],
+   "a": 0,
+   "w": "Oral factor Xa inhibitors, for example rivaroxaban, are approved for prophylaxis of DVT."
+  },
+  {
+   "i": "p031",
+   "t": "dvt",
+   "q": "Compression stockings are used in DVT management to:",
+   "o": [
+    "Prevent arterial thrombosis",
+    "Support the limb and reduce the risk of post-thrombotic problems",
+    "Dissolve the clot",
+    "Replace anticoagulation"
+   ],
+   "a": 1,
+   "w": "Support stockings (compression stockings) are part of DVT treatment in the lecture."
+  },
+  {
+   "i": "p040",
+   "t": "bedridden",
+   "q": "With complete bed rest, muscle loses what percentage of its bulk per day?",
+   "o": [
+    "0.1% per day",
+    "5% per week",
+    "1-3% per day",
+    "10% per day"
+   ],
+   "a": 2,
+   "w": "With complete bed rest the muscle loses 1-3% of its muscle bulk per day because of immobility; after 2 months you may lose half your muscle bulk."
+  },
+  {
+   "i": "p041",
+   "t": "bedridden",
+   "q": "After two months of complete bed rest, the loss of muscle bulk may reach:",
+   "o": [
+    "10% of the muscle bulk",
+    "90% of the muscle bulk",
+    "No measurable loss",
+    "Half the muscle bulk"
+   ],
+   "a": 3,
+   "w": "After 2 months you may lose half your muscle bulk."
+  },
+  {
+   "i": "p042",
+   "t": "bedridden",
+   "q": "Which muscles atrophy earlier with immobility?",
+   "o": [
+    "Quadriceps and back extensors",
+    "Thenar muscles and facial muscles",
+    "Diaphragm and intercostals",
+    "Extraocular muscles"
+   ],
+   "a": 0,
+   "w": "Certain muscles atrophy earlier: the quadriceps and back extensors."
+  },
+  {
+   "i": "p043",
+   "t": "bedridden",
+   "q": "Muscle atrophy with bed rest is summarized in the lecture as:",
+   "o": [
+    "Atrophy spares the legs",
+    "If you do not use it, you lose it",
+    "Use it or rest it",
+    "Strength returns with rest"
+   ],
+   "a": 1,
+   "w": "Muscle atrophy is described with the phrase if you don't use it, you lose it."
+  },
+  {
+   "i": "p044",
+   "t": "bedridden",
+   "q": "Prevention of muscle atrophy in a bedridden patient includes:",
+   "o": [
+    "Massage only",
+    "Passive movement only",
+    "Daily muscle contractions of several seconds even up to 20-30% of maximal tension",
+    "Complete rest of the limbs"
+   ],
+   "a": 2,
+   "w": "Prevention: daily muscle contractions for several seconds each day even up to 20-30% of maximal tension of the muscle, electrical stimulation for selected isolated muscle groups, and stretching and strengthening of muscles."
+  },
+  {
+   "i": "p045",
+   "t": "bedridden",
+   "q": "Generalized muscle weakness after bed rest results in:",
+   "o": [
+    "Improved balance",
+    "Increased endurance",
+    "Faster gait",
+    "Poor coordination and poor quality of movement on re-mobilization"
+   ],
+   "a": 3,
+   "w": "Generalized muscle weakness results in poor coordination and poor quality of movement on re-mobilization."
+  },
+  {
+   "i": "p046",
+   "t": "bedridden",
+   "q": "Immobilization affects the joints by causing:",
+   "o": [
+    "Cartilage degeneration and joint stiffness",
+    "Cartilage hypertrophy",
+    "Increased joint space",
+    "Ligament lengthening"
+   ],
+   "a": 0,
+   "w": "Immobilization can cause cartilage degeneration, joint stiffness, and contractures; shortening in soft tissue around the joint, with improper position in bed and spasticity as contributing factors."
+  },
+  {
+   "i": "p047",
+   "t": "bedridden",
+   "q": "A joint contracture is defined as:",
+   "o": [
+    "Swelling of the joint only",
+    "Lack of full active and passive range of motion due to joint limitation from capsular tightening and fibrosis",
+    "Pain on movement with normal range",
+    "Weakness of the muscle with full range"
+   ],
+   "a": 1,
+   "w": "Joint contractures are lack of full active and passive ROM due to joint limitation (capsular tightening and fibrosis). Myogenic contractures are shortening of the muscle itself; soft tissue contractures are collagen fibre shortening."
+  },
+  {
+   "i": "p048",
+   "t": "bedridden",
+   "q": "A myogenic contracture is caused by:",
+   "o": [
+    "Collagen fibre shortening in the skin",
+    "Bony ankylosis",
+    "Shortening of the muscle itself",
+    "Capsular fibrosis"
+   ],
+   "a": 2,
+   "w": "Myogenic contractures come from shortening of the muscle itself."
+  },
+  {
+   "i": "p049",
+   "t": "bedridden",
+   "q": "Which factor contributes to contracture formation in a bedridden patient?",
+   "o": [
+    "Daily passive ROM",
+    "Early mobilization",
+    "Proper positioning",
+    "Improper position in bed and spasticity"
+   ],
+   "a": 3,
+   "w": "Improper position in bed and spasticity are contributing factors to contracture formation."
+  },
+  {
+   "i": "p050",
+   "t": "bedridden",
+   "q": "Treatment of contractures includes:",
+   "o": [
+    "Passive ROM with terminal stretch, prolonged stretch with heat, progressive splinting and surgical release",
+    "Rest and immobilization",
+    "Ice packs alone",
+    "Traction of the whole limb"
+   ],
+   "a": 0,
+   "w": "Treatment: passive ROM with terminal stretch, prolonged stretch using low passive tension and heat, progressive splinting, and surgical release."
+  },
+  {
+   "i": "p051",
+   "t": "bedridden",
+   "q": "A bedridden patient with a knee contracture is treated with:",
+   "o": [
+    "Only analgesia",
+    "Hot pack, range of motion, stretching and progressive splinting",
+    "Immediate surgical release in every case",
+    "Immobilization in flexion"
+   ],
+   "a": 1,
+   "w": "The lecture's own question on this case answers: hot pack and ROM, maintained stretch, progressive splinting - all of the above, with surgical release for severe or fixed contractures."
+  },
+  {
+   "i": "p052",
+   "t": "bedridden",
+   "q": "Prevention of contractures depends on:",
+   "o": [
+    "Splinting alone",
+    "Massage alone",
+    "Proper positioning, active and passive ROM exercises, and early mobilization",
+    "Bed rest"
+   ],
+   "a": 2,
+   "w": "How to prevent contractures: proper positioning, active and passive ROM exercises, and early mobilization and ambulation."
+  },
+  {
+   "i": "p053",
+   "t": "bedridden",
+   "q": "Immobilization osteoporosis occurs because:",
+   "o": [
+    "Calcium intake falls during bed rest",
+    "Vitamin D is not absorbed",
+    "The kidneys lose calcium",
+    "Skeletal mass is maintained by the stresses applied to bone in the form of tendon pull and the force of gravity"
+   ],
+   "a": 3,
+   "w": "Skeletal mass is maintained by stresses applied to bone in the form of tendon pull and the force of gravity; immobilization leads to loss of both compact and trabecular bone."
+  },
+  {
+   "i": "p054",
+   "t": "bedridden",
+   "q": "In immobilization osteoporosis, bone loss involves:",
+   "o": [
+    "Both compact and trabecular bone",
+    "Trabecular bone only",
+    "Compact bone only",
+    "Neither, only cartilage"
+   ],
+   "a": 0,
+   "w": "There is loss of both compact and trabecular bone."
+  },
+  {
+   "i": "p055",
+   "t": "bedridden",
+   "q": "Which investigation is used to assess bone density in immobilization osteoporosis?",
+   "o": [
+    "Bone scan",
+    "DEXA scan",
+    "Plain radiograph of the knee",
+    "MRI of the spine"
+   ],
+   "a": 1,
+   "w": "The lecture covers the DEXA scan and the T-score in the assessment of osteoporosis."
+  },
+  {
+   "i": "p056",
+   "t": "bedridden",
+   "q": "Which of the following is part of the treatment of osteoporosis in a bedridden patient?",
+   "o": [
+    "Corticosteroids",
+    "Diuretics",
+    "Bisphosphonates, calcium and vitamin D, and weight bearing or resistance exercise",
+    "Complete bed rest"
+   ],
+   "a": 2,
+   "w": "Treatment options listed: bisphosphonates, HRT, calcium and vitamin D, weight bearing and resistance exercise, lifestyle modification, avoiding falls, balance exercise, anabolic agents, PTH, denosumab and romosozumab."
+  },
+  {
+   "i": "p057",
+   "t": "bedridden",
+   "q": "How is osteoporosis prevented in a bedridden patient according to his question file?",
+   "o": [
+    "Complete bed rest",
+    "High dose steroids",
+    "Bed rest with a firm mattress",
+    "Vitamin D and calcium supplements, stopping smoking and alcohol, and weight bearing exercise"
+   ],
+   "a": 3,
+   "w": "His question file lists prevention as vitamin D and calcium supplements, stopping smoking, stopping alcohol and weight bearing exercise."
+  },
+  {
+   "i": "p058",
+   "t": "bedridden",
+   "q": "Prolonged recumbency causes postural hypotension because:",
+   "o": [
+    "The cardiovascular system loses its adequate vasopressive response, so blood pools in the lower limbs",
+    "The heart rate becomes fixed",
+    "The blood volume falls to zero",
+    "The baroreceptors are destroyed"
+   ],
+   "a": 0,
+   "w": "Prolonged recumbency results in a decreased ability of the cardiovascular system to produce an adequate vasopressive response, inadequate vasoconstriction, pooling of blood in the lower extremities and inadequate cerebral perfusion."
+  },
+  {
+   "i": "p059",
+   "t": "bedridden",
+   "q": "Prevention of postural hypotension includes:",
+   "o": [
+    "Fluid restriction",
+    "Early mobilization with assistance, ROM exercises, and a tilting table",
+    "Strict bed rest",
+    "Keeping the head flat permanently"
+   ],
+   "a": 1,
+   "w": "Prevention: early mobilization with assistance, ROM exercises, abdominal strengthening and isometric lower limb exercises to prevent pooling, a tilting table, full length elastic stockings; ephedrine or fludrocortisone may be used."
+  },
+  {
+   "i": "p060",
+   "t": "bedridden",
+   "q": "Which exercises help prevent lower limb blood pooling in a bedridden patient?",
+   "o": [
+    "Breathing exercises alone",
+    "Passive stretching of the arms",
+    "Abdominal strengthening and isometric lower limb exercises",
+    "Neck exercises"
+   ],
+   "a": 2,
+   "w": "Abdominal strengthening exercises and isometric lower limb exercises can prevent lower limb pooling of blood."
+  },
+  {
+   "i": "p061",
+   "t": "bedridden",
+   "q": "Pulmonary complications of bed rest are prevented by:",
+   "o": [
+    "Deep sedation",
+    "Prolonged supine positioning",
+    "Fluid restriction",
+    "Early mobilization, cough training, suction, breathing exercises, chest percussion and postural drainage"
+   ],
+   "a": 3,
+   "w": "Prevention: early mobilization, cough training, suction, breathing exercises, chest percussion and postural drainage."
+  },
+  {
+   "i": "p062",
+   "t": "bedridden",
+   "q": "When performing chest percussion, the hand should be:",
+   "o": [
+    "Cupped, producing a hollow or popping sound rather than a slapping sound",
+    "Flat and firm, producing a slapping sound",
+    "Closed in a fist",
+    "Placed over the sternum only"
+   ],
+   "a": 0,
+   "w": "Form a cup shape with your hand and wrist, clap against the chest and you should hear a hollow or popping sound, not a slapping sound; do not clap so hard that it hurts. Vibration is the same idea with a flat hand that gently shakes the ribs."
+  },
+  {
+   "i": "p063",
+   "t": "bedridden",
+   "q": "The key message of rehabilitation of the bedridden patient is:",
+   "o": [
+    "Medication",
+    "Early mobilization",
+    "Prolonged rest",
+    "Surgery"
+   ],
+   "a": 1,
+   "w": "The take home message of the lecture: the key of rehabilitation of the bedridden patient is early mobilization."
+  },
+  {
+   "i": "p070",
+   "t": "bowelbladder",
+   "q": "Bowel and bladder dysfunction is common after which neurological injuries?",
+   "o": [
+    "Migraine",
+    "Bell's palsy",
+    "Traumatic brain injury, spinal cord injury and stroke",
+    "Peripheral nerve entrapment only"
+   ],
+   "a": 2,
+   "w": "Dysfunction of the bowel and bladder systems is common after neurological injuries such as traumatic brain injury, spinal cord injury and stroke, and incontinence can be a major barrier to progress in recovery."
+  },
+  {
+   "i": "p071",
+   "t": "bowelbladder",
+   "q": "Urinary retention is usually a feature of:",
+   "o": [
+    "Upper motor neurone lesions",
+    "Cerebellar lesions",
+    "Cortical lesions",
+    "Lower motor neurone lesions"
+   ],
+   "a": 3,
+   "w": "Presentation of bowel or bladder dysfunction: urinary retention (usually LMNL) and increased urgency to urinate (usually UMNL)."
+  },
+  {
+   "i": "p072",
+   "t": "bowelbladder",
+   "q": "Increased urgency to urinate is usually a feature of:",
+   "o": [
+    "Upper motor neurone lesions",
+    "Lower motor neurone lesions",
+    "Sensory neuropathy",
+    "Myopathy"
+   ],
+   "a": 0,
+   "w": "Increased urgency to urinate is usually UMNL, while urinary retention is usually LMNL."
+  },
+  {
+   "i": "p073",
+   "t": "bowelbladder",
+   "q": "Which is a presentation of bowel or bladder dysfunction after neurological injury?",
+   "o": [
+    "Resting tremor",
+    "Incomplete bladder or bowel emptying",
+    "Increased sweating",
+    "Weight gain"
+   ],
+   "a": 1,
+   "w": "Presentations include urinary retention, urgency, decreased sensation of fullness, increased bladder infections, incomplete emptying, constipation, incontinence from cognitive impairment, and skin problems from incontinence."
+  },
+  {
+   "i": "p074",
+   "t": "bowelbladder",
+   "q": "One of the most common problems after a neurological injury, identified during assessment, is:",
+   "o": [
+    "Liver failure",
+    "Anaemia",
+    "Urinary retention",
+    "Renal stones"
+   ],
+   "a": 2,
+   "w": "Assessment determines whether neurogenic bowel and bladder issues are present, such as urinary retention, one of the most common problems after a neurological injury."
+  },
+  {
+   "i": "p075",
+   "t": "bowelbladder",
+   "q": "The core of a bladder retraining program is:",
+   "o": [
+    "Continuous catheterization for all patients",
+    "Fluid restriction",
+    "Bed rest",
+    "A consistent toileting schedule using a bladder diary"
+   ],
+   "a": 3,
+   "w": "A consistent toileting schedule (bladder diary) is used to retrain the bladder and nervous system and decrease episodes of incontinence."
+  },
+  {
+   "i": "p076",
+   "t": "bowelbladder",
+   "q": "If excessive urine is retained, which measure may be used temporarily until bladder function improves?",
+   "o": [
+    "Intermittent catheterization",
+    "Permanent Foley catheter",
+    "Fluid restriction",
+    "Diuretics"
+   ],
+   "a": 0,
+   "w": "If excessive urine is retained, intermittent catheterization may be used temporarily until bladder function improves."
+  },
+  {
+   "i": "p077",
+   "t": "bowelbladder",
+   "q": "Which exercise is used in bladder retraining?",
+   "o": [
+    "Chest percussion",
+    "Kegel's exercise",
+    "Sit-ups",
+    "Neck exercises"
+   ],
+   "a": 1,
+   "w": "Kegel's exercise, biofeedback training and functional electric stimulation are used, with medications as an adjunct to scheduled programs."
+  },
+  {
+   "i": "p078",
+   "t": "bowelbladder",
+   "q": "Continuous catheterization in bladder management is done with:",
+   "o": [
+    "A suprapubic tap",
+    "A condom catheter only",
+    "A Foley catheter",
+    "An intermittent catheter only"
+   ],
+   "a": 2,
+   "w": "The lecture lists continuous catheterization with a Foley catheter alongside scheduled programs."
+  },
+  {
+   "i": "p079",
+   "t": "bowelbladder",
+   "q": "Pelvic floor muscle physiotherapy includes:",
+   "o": [
+    "Chest percussion",
+    "Traction",
+    "Joint mobilization",
+    "Biofeedback training, functional electric stimulation and vaginal weight training"
+   ],
+   "a": 3,
+   "w": "Pelvic floor muscle physiotherapy includes biofeedback training, functional electric stimulation and vaginal weight training."
+  },
+  {
+   "i": "p080",
+   "t": "bowelbladder",
+   "q": "A bowel program is built around:",
+   "o": [
+    "An individualized plan for each patient, starting with a consistent toileting schedule",
+    "The same schedule for every patient",
+    "Laxatives alone",
+    "Surgery"
+   ],
+   "a": 0,
+   "w": "Bowel training creates a bowel program individualized to each patient's needs: a consistent toileting schedule, or more intensive measures such as medications, suppositories and digital stimulation."
+  },
+  {
+   "i": "p081",
+   "t": "bowelbladder",
+   "q": "Digital stimulation is used in a bowel program to:",
+   "o": [
+    "Prevent skin breakdown",
+    "Stimulate the bowels to move",
+    "Assess anal sensation",
+    "Deliver medication"
+   ],
+   "a": 1,
+   "w": "Digital stimulation is a technique used to stimulate the bowels to move, alongside medications and suppositories."
+  },
+  {
+   "i": "p082",
+   "t": "bowelbladder",
+   "q": "Patients in a bowel training program are educated about:",
+   "o": [
+    "High fat diet",
+    "Bed rest",
+    "Healthy diet, fiber intake and hydration",
+    "Fluid restriction"
+   ],
+   "a": 2,
+   "w": "Patients are educated on the importance of a healthy diet, fiber intake and hydration and their relation to bowel training."
+  },
+  {
+   "i": "p090",
+   "t": "rheum",
+   "q": "Rheumatic diseases are divided into:",
+   "o": [
+    "Acute and chronic",
+    "Articular only",
+    "Genetic and infective",
+    "Inflammatory and non-inflammatory"
+   ],
+   "a": 3,
+   "w": "Rheumatic diseases are classified as inflammatory (connective tissue disease such as RA, SLE, polymyositis, PAN and mixed connective tissue disease; crystal induced such as gout; infection induced; seronegative spondyloarthropathies such as ankylosing spondylitis and psoriatic arthritis) and non-inflammatory (degenerative, post traumatic, metabolic)."
+  },
+  {
+   "i": "p091",
+   "t": "rheum",
+   "q": "Which of these is a non-inflammatory rheumatic disease group?",
+   "o": [
+    "Degenerative, post traumatic and metabolic",
+    "Connective tissue disease",
+    "Crystal induced arthritis",
+    "Sero-negative spondyloarthropathy"
+   ],
+   "a": 0,
+   "w": "Non-inflammatory rheumatic diseases are degenerative, post traumatic and metabolic (such as lipid storage and haemoglobinopathies)."
+  },
+  {
+   "i": "p092",
+   "t": "rheum",
+   "q": "The role of rheumatology versus rehabilitation in rheumatic disease is:",
+   "o": [
+    "Rheumatology only does surgery",
+    "Rheumatology diagnoses and controls the disease; rehabilitation prevents dysfunction and restores function",
+    "Both only prescribe drugs",
+    "Rehabilitation diagnoses the disease"
+   ],
+   "a": 1,
+   "w": "The lecture contrasts them: rheumatology for diagnosis and controlling disease, rehabilitation for preventing dysfunction and restoring function."
+  },
+  {
+   "i": "p093",
+   "t": "rheum",
+   "q": "The steps of rehabilitation in a rheumatic disease are:",
+   "o": [
+    "Imaging then surgery",
+    "Rest then imaging",
+    "Assessment, objective setting and intervention",
+    "Surgery then drugs"
+   ],
+   "a": 2,
+   "w": "The steps of rehabilitation are assessment, objective setting and intervention."
+  },
+  {
+   "i": "p094",
+   "t": "rheum",
+   "q": "The GALS examination covers gait, arms, legs and spine. Which item belongs to the leg assessment?",
+   "o": [
+    "Hand grip",
+    "Cervical movement",
+    "Wrist deformity",
+    "Quadriceps bulk at the knee"
+   ],
+   "a": 3,
+   "w": "GALS: gait; arms including shoulder, elbow, wrist deformity and hand grip; legs including hip, knee with quadriceps bulk and foot deformity; spine with cervical and lumbar movement and spinal curves."
+  },
+  {
+   "i": "p095",
+   "t": "rheum",
+   "q": "Functional assessment of a rheumatic patient includes all of the following EXCEPT:",
+   "o": [
+    "Serum uric acid level",
+    "Manual muscle test",
+    "Range of joint motion",
+    "Pain on a visual analogue scale"
+   ],
+   "a": 0,
+   "w": "Functional assessment includes manual muscle test, range of joint motion, pain (visual analogue scale), fatigue and activities of daily living."
+  },
+  {
+   "i": "p096",
+   "t": "rheum",
+   "q": "In the functional classification of rheumatoid arthritis, Class I means:",
+   "o": [
+    "Limited in all activities",
+    "Completely able to perform usual activities of daily living",
+    "Limited in self care",
+    "Limited in vocational activities only"
+   ],
+   "a": 1,
+   "w": "Class I: completely able to perform usual ADL (self care, vocational, avocational). Class II: able to perform self care and vocational activities but limited in avocational. Class III: able to perform self care but limited in vocational and avocational. Class IV: limited in self care, vocational and avocational."
+  },
+  {
+   "i": "p097",
+   "t": "rheum",
+   "q": "A rheumatoid patient who can manage self care but is limited in vocational and avocational activities is:",
+   "o": [
+    "Class II",
+    "Class IV",
+    "Class III",
+    "Class I"
+   ],
+   "a": 2,
+   "w": "Class III is limited in vocational and avocational activities while able to perform usual self care."
+  },
+  {
+   "i": "p098",
+   "t": "rheum",
+   "q": "Which is a goal of rehabilitation in rheumatic disease?",
+   "o": [
+    "Complete bed rest",
+    "Avoid all exercise",
+    "Immediate surgery",
+    "Control pain, minimize inflammation and restore range of motion"
+   ],
+   "a": 3,
+   "w": "Goals: control pain, minimize the effects of inflammation, prevent limitation and restore ROM, maintain and improve muscle strength, increase and maintain endurance, and ensure normal function including job and recreation."
+  },
+  {
+   "i": "p099",
+   "t": "rheum",
+   "q": "Heat therapy in a rheumatic patient is used for:",
+   "o": [
+    "Joint rigidity, pain and muscle spasms, and flexibility",
+    "Vasoconstriction in the acute phase",
+    "Reducing inflammation in acute arthritis",
+    "Producing analgesia by vasoconstriction"
+   ],
+   "a": 0,
+   "w": "Heat therapy targets joint rigidity, pain and muscle spasms, and flexibility. Cold therapy gives analgesia and vasoconstriction, is useful during acute phases, but is irritant for the patient."
+  },
+  {
+   "i": "p100",
+   "t": "rheum",
+   "q": "Cold therapy in a rheumatic patient is:",
+   "o": [
+    "Used to increase flexibility",
+    "Useful during acute phases, giving analgesia and vasoconstriction",
+    "Useful only in chronic disease",
+    "Contraindicated in all patients"
+   ],
+   "a": 1,
+   "w": "Cold therapy gives analgesia and vasoconstriction and is useful during acute phases, but it is irritant for the patient."
+  },
+  {
+   "i": "p101",
+   "t": "rheum",
+   "q": "Faradic electric stimulation is used in rheumatic rehabilitation for:",
+   "o": [
+    "Joint deformity",
+    "Fractures",
+    "Muscle atrophy",
+    "Excess pain"
+   ],
+   "a": 2,
+   "w": "Faradic stimulation is used for muscle atrophy; TENS or didynamic current is used for excess pain."
+  },
+  {
+   "i": "p102",
+   "t": "rheum",
+   "q": "TENS is used in rheumatic rehabilitation for:",
+   "o": [
+    "Muscle atrophy",
+    "Joint instability",
+    "Osteoporosis",
+    "Excess pain"
+   ],
+   "a": 3,
+   "w": "TENS or didynamic current is used for excess pain."
+  },
+  {
+   "i": "p103",
+   "t": "rheum",
+   "q": "In the acute phase of arthritis, exercise consists of:",
+   "o": [
+    "Proper positioning, short periods of rest, ROM exercise as tolerated and isometric exercise",
+    "Progressive resistance exercise",
+    "Heavy aerobic training",
+    "No movement at all"
+   ],
+   "a": 0,
+   "w": "Acute phase: proper positioning, short periods of rest, ROM exercise as tolerated and isometric exercise. Subacute: stretching to improve ROM. Chronic: strengthening for muscles with progressive resistance exercises."
+  },
+  {
+   "i": "p104",
+   "t": "rheum",
+   "q": "In the chronic phase of arthritis, the exercise emphasis is on:",
+   "o": [
+    "Positioning only",
+    "Strengthening muscles with progressive resistance exercises",
+    "Complete rest",
+    "Isometrics only"
+   ],
+   "a": 1,
+   "w": "Chronic arthritis phase: strengthening for muscles, progressive resistance exercises."
+  },
+  {
+   "i": "p105",
+   "t": "rheum",
+   "q": "When should a rheumatic patient stop exercising?",
+   "o": [
+    "Never",
+    "After 5 minutes",
+    "When pain appears - respect pain, rest between sessions and avoid fatigue",
+    "Only when the joint swells visibly"
+   ],
+   "a": 2,
+   "w": "Respect pain, rest in between, protect the joint, avoid overuse, avoid twisting and bending, use assistive devices, and exercise short of fatigue."
+  },
+  {
+   "i": "p106",
+   "t": "rheum",
+   "q": "Resting or functional splints in rheumatic disease are used for:",
+   "o": [
+    "Cosmetic reasons only",
+    "Replacing surgery",
+    "Increasing inflammation",
+    "Stability, function, deformity and pain"
+   ],
+   "a": 3,
+   "w": "Orthotics (splints), resting or functional, address stability, function, deformity and pain."
+  },
+  {
+   "i": "p107",
+   "t": "rheum",
+   "q": "Which deformity risk is highlighted in the cervical spine of a rheumatic patient?",
+   "o": [
+    "Cervical subluxation, so avoid prolonged neck flexion",
+    "Cervical fracture from exercise",
+    "Torticollis",
+    "Cervical rib"
+   ],
+   "a": 0,
+   "w": "Cervical subluxation is a risk, so neck flexion for extended periods must be avoided."
+  },
+  {
+   "i": "p108",
+   "t": "rheum",
+   "q": "Thoracic kyphosis in a rheumatic patient is prevented by:",
+   "o": [
+    "Bed rest",
+    "Back exercises in extension, postural training and breathing exercises",
+    "Prolonged sitting",
+    "Neck flexion exercises"
+   ],
+   "a": 1,
+   "w": "For thoracic kyphosis: back exercise in extension, postural training and breathing exercises."
+  },
+  {
+   "i": "p109",
+   "t": "rheum",
+   "q": "To protect the hand and wrist in rheumatoid arthritis, the patient should:",
+   "o": [
+    "Avoid all hand movement",
+    "Keep the wrist flexed at rest",
+    "Use a splint, do active wrist extension, preserve muscle power and avoid prolonged grip",
+    "Grip tightly for long periods"
+   ],
+   "a": 2,
+   "w": "Hand and wrist prevention: wrist flexion and deviation are the deformity to avoid, so splint, active wrist extension, preserve muscle power with a soft ball squeeze, and avoid prolonged grip such as keyboard over pen."
+  },
+  {
+   "i": "p110",
+   "t": "rheum",
+   "q": "Which finger deformities are named in the rheumatic rehabilitation lecture?",
+   "o": [
+    "Claw hand and wrist drop",
+    "Trigger finger and ganglion",
+    "Dupuytren and carpal tunnel",
+    "Swan neck, boutonniere and mallet"
+   ],
+   "a": 3,
+   "w": "The named finger deformities are swan neck, boutonniere and mallet."
+  },
+  {
+   "i": "p111",
+   "t": "rheum",
+   "q": "Flexion contracture of the hip and knee in a rheumatic patient causes:",
+   "o": [
+    "Excess energy consumption on walking",
+    "Increased stride length",
+    "Reduced pain on walking",
+    "Improved balance"
+   ],
+   "a": 0,
+   "w": "Hip and knee flexion contracture and tight hamstrings cause excess energy consumption on walking. Prevention: stretch tight muscles, strengthen weak muscles, sleep prone, and sit and stand up exercise."
+  },
+  {
+   "i": "p112",
+   "t": "rheum",
+   "q": "To avoid limb flexion deformity, the rheumatic patient should:",
+   "o": [
+    "Wear a collar",
+    "Stretch tight muscles, strengthen weak muscles, sleep prone and practise sit to stand",
+    "Sleep in flexion",
+    "Avoid standing"
+   ],
+   "a": 1,
+   "w": "Avoiding limb flexion deformity: stretch tight muscles, strengthen weak muscles, sleep prone, sit and stand up exercise."
+  },
+  {
+   "i": "p113",
+   "t": "rheum",
+   "q": "Foot care in a rheumatic patient includes:",
+   "o": [
+    "Going barefoot",
+    "Ankle immobilization for life",
+    "Muscle strengthening, a proper shoe with a wide thick insole, and ankle support",
+    "Tight narrow shoes"
+   ],
+   "a": 2,
+   "w": "Ankle and foot: muscle strengthening, a proper shoe (wide, thick insole) and ankle support."
+  },
+  {
+   "i": "p114",
+   "t": "rheum",
+   "q": "Which adaptive equipment is listed for feeding in a rheumatic patient?",
+   "o": [
+    "Weighted cutlery only",
+    "Chopsticks",
+    "A feeding tube",
+    "Thick spoons"
+   ],
+   "a": 3,
+   "w": "Adaptive equipment: thick spoons for feeding, a wheelchair for ambulation, clothes with velcro and comb handles extended for dressing and hygiene."
+  },
+  {
+   "i": "p115",
+   "t": "rheum",
+   "q": "Environmental modification for a rheumatic patient includes:",
+   "o": [
+    "Easy wheelchair access, equipped bathrooms, elevators and safety measures for visual impairment",
+    "Removing all handrails",
+    "Narrow doorways",
+    "Stairs only"
+   ],
+   "a": 0,
+   "w": "Environmental modification: easy access for wheelchair, equipped bathrooms, elevators and safety measures for visual impairments."
+  },
+  {
+   "i": "p116",
+   "t": "rheum",
+   "q": "Rehabilitation of inflammatory rheumatic disease should:",
+   "o": [
+    "Be limited to drug therapy",
+    "Begin early and continue throughout the course of the disease",
+    "Wait until the disease burns out",
+    "Start only after surgery"
+   ],
+   "a": 1,
+   "w": "Take home message: rehabilitation of inflammatory rheumatic disease should begin early and continue throughout the course of the disease, and can reduce impairment and disability even during disease activity."
+  },
+  {
+   "i": "p120",
+   "t": "neurorehab",
+   "q": "Impairment is defined as:",
+   "o": [
+    "A social disadvantage",
+    "A disease diagnosis",
+    "Any loss or abnormality of psychological, physiological or anatomical structure",
+    "A restriction in performing an activity"
+   ],
+   "a": 2,
+   "w": "Impairment is organic: any loss or abnormality of psychological, physiological or anatomical structure. Disability is functional, and handicap is social."
+  },
+  {
+   "i": "p121",
+   "t": "neurorehab",
+   "q": "Handicap is defined as:",
+   "o": [
+    "Loss of anatomical structure",
+    "Restriction in performing an activity",
+    "A measurable weakness",
+    "A disadvantage for a given individual that limits or prevents the fulfillment of a role"
+   ],
+   "a": 3,
+   "w": "Handicap is the social level: a disadvantage that limits or prevents the fulfillment of a role."
+  },
+  {
+   "i": "p122",
+   "t": "neurorehab",
+   "q": "Disability is defined as:",
+   "o": [
+    "A restriction or lack of ability to perform an activity secondary to an impairment",
+    "Any structural abnormality",
+    "A social disadvantage",
+    "A psychological reaction only"
+   ],
+   "a": 0,
+   "w": "Disability is functional: any restriction or lack of ability to perform an activity secondary to the associated impairment."
+  },
+  {
+   "i": "p123",
+   "t": "neurorehab",
+   "q": "Which member of the rehabilitation team prescribes the rehabilitation program?",
+   "o": [
+    "The recreational therapist",
+    "The physiatrist",
+    "The dietitian",
+    "The audiologist"
+   ],
+   "a": 1,
+   "w": "The team includes the neurologist or neurosurgeon, orthopaedist, internist, physiatrist, physical therapist, occupational therapist, rehabilitation nurse, speech therapist, audiologist, psychologist or psychiatrist, recreational therapist, vocational therapist and dietitian."
+  },
+  {
+   "i": "p124",
+   "t": "neurorehab",
+   "q": "Which is a secondary complication of neurological injury?",
+   "o": [
+    "Nephritis",
+    "Hepatomegaly",
+    "Limb contractures and heterotopic ossification",
+    "Hypercalcaemia"
+   ],
+   "a": 2,
+   "w": "Secondary complications: limb contractures, heterotopic ossification, bed sores, spinal deformities, bowel and bladder difficulties, respiratory infections, nutritional compromise, pain and psychosocial issues."
+  },
+  {
+   "i": "p125",
+   "t": "neurorehab",
+   "q": "Designing a rehabilitation program follows which order?",
+   "o": [
+    "Problem list, evaluation, then surgery",
+    "Surgery, evaluation, then program",
+    "Program, evaluation, then problem list",
+    "Evaluation, problem list, then rehabilitation program"
+   ],
+   "a": 3,
+   "w": "How to design a rehab program: evaluation (history, physical examination, functional and occupational assessment, diagnostic tools), then problem list, then the rehabilitation program."
+  },
+  {
+   "i": "p126",
+   "t": "neurorehab",
+   "q": "Functional assessment of a neurological patient is essential and includes:",
+   "o": [
+    "Transfers from supine to sitting to standing, gait, balance and hand function",
+    "Only muscle power",
+    "Only reflexes",
+    "Only imaging"
+   ],
+   "a": 0,
+   "w": "Functional assessment covers transfer from supine to sitting to standing and standing balance, gait, balance and hand function."
+  },
+  {
+   "i": "p127",
+   "t": "neurorehab",
+   "q": "The neurological examination in rehabilitation includes sphincteric examination, which means:",
+   "o": [
+    "Serum creatinine",
+    "Anal sensation and per rectal examination",
+    "Bladder ultrasound",
+    "Urodynamic study"
+   ],
+   "a": 1,
+   "w": "Sphincteric examination means anal sensation and per rectal examination, alongside cognitive, cranial nerve, motor, sensory and coordination assessment."
+  },
+  {
+   "i": "p130",
+   "t": "modalities",
+   "q": "A hot pack is used before exercises and stretching because it:",
+   "o": [
+    "Causes vasoconstriction",
+    "Increases spasticity",
+    "Increases the extensibility of tendons and relaxes muscle",
+    "Numbs the skin"
+   ],
+   "a": 2,
+   "w": "Hot pack increases extensibility of tendons, relaxes muscle and relieves pain, and is used before exercises and stretching. It is contraindicated in myositis with active inflammation, where cold is used instead."
+  },
+  {
+   "i": "p131",
+   "t": "modalities",
+   "q": "A hot pack is contraindicated in:",
+   "o": [
+    "Chronic contracture",
+    "Muscle spasm",
+    "Joint stiffness",
+    "Myositis with active inflammation"
+   ],
+   "a": 3,
+   "w": "Hot pack is contraindicated in myositis with active inflammation; cold is used instead."
+  },
+  {
+   "i": "p132",
+   "t": "modalities",
+   "q": "Which modality is used for severe weakness in neurological rehabilitation?",
+   "o": [
+    "Hydrotherapy",
+    "Hot packs",
+    "TENS",
+    "Traction"
+   ],
+   "a": 0,
+   "w": "The lecture lists hydrotherapy for severe weakness, TENS for pain, electrical stimulation including functional electric stimulation, and biofeedback training."
+  },
+  {
+   "i": "p133",
+   "t": "modalities",
+   "q": "Buoyancy in aquatic therapy is useful because it:",
+   "o": [
+    "Prevents movement",
+    "Supports the body and reduces stress on the limbs",
+    "Cools the muscles",
+    "Increases body weight"
+   ],
+   "a": 1,
+   "w": "Benefits of aquatic therapy: buoyancy supports the body and reduces stress on limbs; heat relaxes muscles and improves range of motion; hydrostatic pressure helps circulation from the legs to the heart; resistance improves balance and strength in all muscles."
+  },
+  {
+   "i": "p134",
+   "t": "modalities",
+   "q": "Passive range of motion exercises in a bedridden patient:",
+   "o": [
+    "Prevent atrophy",
+    "Increase endurance",
+    "Maintain joint and connective tissue mobility, minimize contracture, assist circulation and decrease pain",
+    "Increase muscle strength"
+   ],
+   "a": 2,
+   "w": "Passive ROM is for the bedridden patient: it maintains joint and connective tissue mobility, minimizes the effect of contracture formation, assists circulation and vascular dynamics and decreases pain, but will not prevent atrophy or increase strength or endurance."
+  },
+  {
+   "i": "p135",
+   "t": "modalities",
+   "q": "Which statement about passive ROM exercises is correct?",
+   "o": [
+    "They build strength like active exercise",
+    "They prevent atrophy",
+    "They increase endurance",
+    "They do not prevent atrophy or increase strength"
+   ],
+   "a": 3,
+   "w": "Passive ROM will not prevent atrophy and will not increase strength or endurance; active exercise gives sensory feedback and increases circulation but will not increase strength either."
+  },
+  {
+   "i": "p136",
+   "t": "modalities",
+   "q": "Rules for stretching exercises include:",
+   "o": [
+    "Good alignment, stabilization, low intensity better than high intensity, 15-60 second holds, 2-3 times per week",
+    "High intensity, brief holds, daily",
+    "No stabilization needed",
+    "Only under anaesthesia"
+   ],
+   "a": 0,
+   "w": "Stretching aims to improve tissue extensibility, with good alignment and stabilization, low intensity better than high intensity, 15-60 seconds, for chronic fibrotic contracture, sustained by splints or casts, 2-3 times per week."
+  },
+  {
+   "i": "p137",
+   "t": "modalities",
+   "q": "Stretching exercises are most appropriate for:",
+   "o": [
+    "Acute muscle tear",
+    "Chronic fibrotic contracture",
+    "Acute inflammation",
+    "Fresh fractures"
+   ],
+   "a": 1,
+   "w": "Stretching is directed at chronic fibrotic contracture and is sustained by splints or casts."
+  },
+  {
+   "i": "p138",
+   "t": "modalities",
+   "q": "An ankle foot orthosis in neurological rehabilitation is used for:",
+   "o": [
+    "Supporting the shoulder",
+    "Correcting scoliosis",
+    "Supporting the ankle and reducing tone",
+    "Immobilizing the knee"
+   ],
+   "a": 2,
+   "w": "Lower extremity orthotics include the ankle foot orthosis and the tone reducing ankle foot orthosis; upper extremity orthotics protect joints, reduce spasticity and prevent shoulder subluxation and contractures."
+  },
+  {
+   "i": "p139",
+   "t": "modalities",
+   "q": "Upper limb orthotics in a neurological patient are used to:",
+   "o": [
+    "Improve vision",
+    "Reduce pain in the spine",
+    "Replace physiotherapy",
+    "Protect joints, reduce spasticity and prevent shoulder subluxation and contractures"
+   ],
+   "a": 3,
+   "w": "Upper extremity splints are for joint protection, spasticity reduction, prevention of shoulder subluxation and contractures."
+  },
+  {
+   "i": "p140",
+   "t": "pain",
+   "q": "Pain intensity is assessed with:",
+   "o": [
+    "A numeric pain scale (visual analogue scale)",
+    "A goniometer",
+    "A dynamometer",
+    "An MRI"
+   ],
+   "a": 0,
+   "w": "Pain intensity is assessed with the numeric pain scale (visual analogue scale)."
+  },
+  {
+   "i": "p141",
+   "t": "pain",
+   "q": "Interventional treatment of musculoskeletal pain includes:",
+   "o": [
+    "Rest alone",
+    "Intra-articular steroids, hyaluronic acid, mesotherapy, prolotherapy and nerve blocks",
+    "Only oral NSAIDs",
+    "Physiotherapy alone"
+   ],
+   "a": 1,
+   "w": "Interventional options: injections including intra-articular steroids, intra-articular hyaluronic acid, mesotherapy, prolotherapy, nerve block, and surgery such as joint replacement."
+  },
+  {
+   "i": "p142",
+   "t": "pain",
+   "q": "For chronic pain in the rheumatic patient, which drug is listed?",
+   "o": [
+    "Aspirin only",
+    "Corticosteroids only",
+    "Gabapentin",
+    "Paracetamol only"
+   ],
+   "a": 2,
+   "w": "Medicine for pain: analgesics including NSAIDs, paracetamol and opioids; for chronic pain, gabapentin."
+  },
+  {
+   "i": "p143",
+   "t": "pain",
+   "q": "An 18-year-old with a mild ankle sprain, swelling and no fracture is managed first with:",
+   "o": [
+    "Immediate arthroscopy",
+    "Joint replacement",
+    "Long term opioids",
+    "Conservative management: relative rest, analgesia and physical modalities"
+   ],
+   "a": 3,
+   "w": "Acute musculoskeletal pain is managed conservatively and individually: diagnosis and treatment of the cause, medicine, patient education, physical modalities, orthotics and exercise."
+  },
+  {
+   "i": "p144",
+   "t": "pain",
+   "q": "A 45-year-old obese woman with bilateral knee pain worse on the right, recurring after a short course of treatment, most likely has:",
+   "o": [
+    "Osteoarthritis of the knee",
+    "Rheumatoid arthritis",
+    "Septic arthritis",
+    "Gout"
+   ],
+   "a": 0,
+   "w": "The case describes mechanical knee pain in an obese middle-aged woman, the picture of degenerative (non-inflammatory) joint disease, which is assessed with clinical examination, laboratory and radiographic investigation before medical and physical therapy."
+  },
+  {
+   "i": "p145",
+   "t": "pain",
+   "q": "Which intra-articular injection is used in a painful arthritic joint according to the lecture?",
+   "o": [
+    "Intra-articular saline",
+    "Intra-articular steroids and hyaluronic acid",
+    "Intra-articular antibiotics",
+    "Intra-articular local anaesthetic only"
+   ],
+   "a": 1,
+   "w": "Intra-articular steroids and intra-articular hyaluronic acid are both listed among interventional treatments."
+  },
+  {
+   "i": "p146",
+   "t": "pain",
+   "q": "Surgery in the painful rheumatic joint includes:",
+   "o": [
+    "Arthroscopy only",
+    "Tendon transfer only",
+    "Synovectomy, arthrodesis and joint replacement",
+    "Amputation"
+   ],
+   "a": 2,
+   "w": "Surgical options listed: synovectomy, arthrodesis and joint replacement. Interventional pain options include joint replacement (joint arthroplasty)."
+  },
+  {
+   "i": "r001",
+   "t": "g-aging",
+   "q": "The most characteristic feature of age-related biological change is:",
+   "o": [
+    "Increased muscle mass",
+    "Faster reflex responses",
+    "Higher body water",
+    "Diminished reserve capacity"
+   ],
+   "a": 3,
+   "w": "Age-related biological changes are characterized by diminished reserve capacity, which is why older adults tolerate illness and stress less well."
+  },
+  {
+   "i": "r002",
+   "t": "g-aging",
+   "q": "Older adults present atypically because of:",
+   "o": [
+    "Physiological changes of ageing and multiple comorbidities",
+    "A single organ disease only",
+    "Better compensatory mechanisms",
+    "Faster immune response"
+   ],
+   "a": 0,
+   "w": "Physiological changes with ageing and multiple comorbidities lead to atypical presentations such as delirium, fatigue, falls and cognitive impairment, and to polypharmacy."
+  },
+  {
+   "i": "r003",
+   "t": "g-aging",
+   "q": "The goal of geriatric practice is:",
+   "o": [
+    "To admit every patient to hospital",
+    "To restore and maintain function",
+    "To cure every disease",
+    "To prolong life at any cost"
+   ],
+   "a": 1,
+   "w": "The goal of geriatric practice is different from other specialties: to restore and maintain function."
+  },
+  {
+   "i": "r004",
+   "t": "g-aging",
+   "q": "The objectives of health promotion in older adults include:",
+   "o": [
+    "Reducing hospital beds",
+    "Restricting activity",
+    "Improving quality and years of healthy life, maintaining function and promoting independence",
+    "Only treating established disease"
+   ],
+   "a": 2,
+   "w": "Objectives: improve quality and years of healthy life, maintain function, eliminate health disparities and promote independence."
+  },
+  {
+   "i": "r005",
+   "t": "g-aging",
+   "q": "The comprehensive geriatric assessment covers:",
+   "o": [
+    "Only medical diagnosis",
+    "Only laboratory results",
+    "Only cognitive testing",
+    "Medical, functional, mental, social and environmental domains"
+   ],
+   "a": 3,
+   "w": "CGA is multidimensional, covering the medical, functional, mental, social and environmental domains, and it is delivered by a multidisciplinary team."
+  },
+  {
+   "i": "r006",
+   "t": "g-aging",
+   "q": "Which is part of the multidisciplinary geriatric team?",
+   "o": [
+    "Geriatrician, nurse, physiotherapist, social worker and pharmacist",
+    "Only the geriatrician",
+    "Only the nurse",
+    "Only the physiotherapist"
+   ],
+   "a": 0,
+   "w": "The multidisciplinary team is led by the geriatrician and includes nursing, physiotherapy, occupational therapy, social work, pharmacy and other members."
+  },
+  {
+   "i": "r007",
+   "t": "g-aging",
+   "q": "Which type of ageing refers to the number of years a person has lived?",
+   "o": [
+    "Social ageing",
+    "Chronological ageing",
+    "Biological ageing",
+    "Psychological ageing"
+   ],
+   "a": 1,
+   "w": "The lecture distinguishes chronological from biological ageing; people of the same chronological age differ in biological ageing."
+  },
+  {
+   "i": "r008",
+   "t": "g-aging",
+   "q": "Screening in older adults includes screening for:",
+   "o": [
+    "Only vision",
+    "Only hearing",
+    "Hypertension, diabetes and the geriatric giants",
+    "Only cancer"
+   ],
+   "a": 2,
+   "w": "Screening covers chronic conditions and the geriatric giants, with blood pressure, diabetes screening every 3 years, and cancer screening among them."
+  },
+  {
+   "i": "r010",
+   "t": "g-ui",
+   "q": "Urinary incontinence is defined as:",
+   "o": [
+    "Painful urination",
+    "Absent urine output",
+    "Nocturnal enuresis in children",
+    "Involuntary leakage of urine, an inability to withhold micturition"
+   ],
+   "a": 3,
+   "w": "Urinary incontinence is the inability to withhold micturition, that is involuntary leakage of urine."
+  },
+  {
+   "i": "r011",
+   "t": "g-ui",
+   "q": "The prevalence of urinary incontinence in nursing home residents is about:",
+   "o": [
+    "50%",
+    "5%",
+    "15%",
+    "90%"
+   ],
+   "a": 0,
+   "w": "It affects about 15-30% of community dwelling elders and 50% of nursing home residents, and is potentially reversible."
+  },
+  {
+   "i": "r012",
+   "t": "g-ui",
+   "q": "Acute (transient) urinary incontinence is remembered by the mnemonic DIAPERS. What does the R stand for?",
+   "o": [
+    "Radiotherapy",
+    "Restricted mobility",
+    "Retention",
+    "Renal failure"
+   ],
+   "a": 1,
+   "w": "DIAPERS: Delirium/Drugs, Infections (UTI), Atrophic vaginitis and urethritis, Psychological (depression), Pharmaceutical agents, Endocrine or Excess urine output, Restricted mobility, Stool impaction."
+  },
+  {
+   "i": "r013",
+   "t": "g-ui",
+   "q": "In the DIAPERS mnemonic, the S stands for:",
+   "o": [
+    "Surgery",
+    "Sphincter damage",
+    "Stool impaction",
+    "Stress incontinence"
+   ],
+   "a": 2,
+   "w": "S is stool impaction, a common and reversible cause of acute incontinence in older adults."
+  },
+  {
+   "i": "r014",
+   "t": "g-ui",
+   "q": "Which is a type of persistent (established) urinary incontinence?",
+   "o": [
+    "Delirium",
+    "Stool impaction",
+    "Urinary tract infection",
+    "Retention with overflow"
+   ],
+   "a": 3,
+   "w": "Persistent incontinence types are retention with overflow, stress incontinence, urge incontinence, functional and mixed type."
+  },
+  {
+   "i": "r015",
+   "t": "g-ui",
+   "q": "Which of the following is required for continence?",
+   "o": [
+    "Adequate mobility, dexterity and cognitive function to use the toilet",
+    "A permanent catheter",
+    "A full bladder at all times",
+    "Absent bladder sensation"
+   ],
+   "a": 0,
+   "w": "Requirements for continence include effective lower urinary tract storage and emptying, adequate mobility and dexterity to use the toilet, adequate cognitive function to recognise toileting needs, motivation, and absence of environmental and iatrogenic barriers."
+  },
+  {
+   "i": "r016",
+   "t": "g-ui",
+   "q": "Which test is part of the evaluation of urinary incontinence?",
+   "o": [
+    "Holter monitoring",
+    "Postvoiding residual volume",
+    "Bone densitometry",
+    "Timed up and go"
+   ],
+   "a": 1,
+   "w": "Testing includes a bladder diary, postvoiding residual volume, urine analysis and culture, kidney function tests and urodynamics in complicated cases."
+  },
+  {
+   "i": "r017",
+   "t": "g-ui",
+   "q": "Behavioural therapy for stress urinary incontinence is:",
+   "o": [
+    "Antimuscarinic drugs",
+    "Catheterization",
+    "Pelvic floor muscle exercises (Kegel's exercises)",
+    "Scheduled voiding only"
+   ],
+   "a": 2,
+   "w": "Behavioural therapy: scheduled voiding for incontinence and pelvic floor muscle exercises (Kegel's) for stress incontinence."
+  },
+  {
+   "i": "r018",
+   "t": "g-ui",
+   "q": "Pharmacotherapy for urge and mixed incontinence is with:",
+   "o": [
+    "Alpha blockers",
+    "Diuretics",
+    "Antibiotics",
+    "Antimuscarinic agents and B3 agonists"
+   ],
+   "a": 3,
+   "w": "For urge and mixed incontinence the lecture gives antimuscarinic agents and B3 agonists."
+  },
+  {
+   "i": "r019",
+   "t": "g-ui",
+   "q": "Which post-void residual volume is an indication for urological referral?",
+   "o": [
+    "More than 200 cc",
+    "More than 20 cc",
+    "More than 50 cc",
+    "Any measurable volume"
+   ],
+   "a": 0,
+   "w": "Referral indications: high post-void residual volume over 200 cc, severely limited bladder capacity under 100 cc, recent pelvic surgery or irradiation, frequent urethritis, haematuria, marked pelvic prolapse, and stress incontinence in men and women."
+  },
+  {
+   "i": "r020",
+   "t": "g-ui",
+   "q": "A bladder capacity below which value is an indication for urological referral?",
+   "o": [
+    "200 cc",
+    "100 cc",
+    "500 cc",
+    "300 cc"
+   ],
+   "a": 1,
+   "w": "Severely limited bladder capacity below 100 cc is an indication for urological referral."
+  },
+  {
+   "i": "r021",
+   "t": "g-ui",
+   "q": "Lifestyle advice in the management of urinary incontinence includes:",
+   "o": [
+    "Fluid restriction to 500 ml a day",
+    "Bed rest",
+    "Limiting caffeine, weight loss, stopping smoking and treating constipation",
+    "Increasing caffeine intake"
+   ],
+   "a": 2,
+   "w": "Management addresses contributing factors (adequate access, prompted toileting, drugs, mobility) and lifestyle factors: limit caffeine, weight loss, stop smoking and treat constipation."
+  },
+  {
+   "i": "r030",
+   "t": "g-pi",
+   "q": "A pressure injury is best defined as:",
+   "o": [
+    "A burn from hot water",
+    "An allergic rash",
+    "A venous ulcer of the ankle",
+    "Localized damage to skin and underlying tissue where soft tissue is compressed between a bony prominence and an external surface"
+   ],
+   "a": 3,
+   "w": "Pressure injuries are areas of localized damage to skin and/or underlying tissue, usually where soft tissues are compressed between bony prominences and an external surface for prolonged periods; a pressure ulcer is a sign of local tissue necrosis."
+  },
+  {
+   "i": "r031",
+   "t": "g-pi",
+   "q": "Which is a risk factor for pressure injury?",
+   "o": [
+    "Prolonged recumbency and malnutrition",
+    "Young age",
+    "High body weight alone",
+    "Regular repositioning"
+   ],
+   "a": 0,
+   "w": "Risk factors: age, increased rate of hospitalization, prolonged recumbency, spinal cord injuries, malnutrition, lower body weight, cognitive impairment, physical restraints, diabetes, vascular insufficiency and urinary or faecal incontinence."
+  },
+  {
+   "i": "r032",
+   "t": "g-pi",
+   "q": "Which is NOT a mechanism in the pathophysiology of pressure injury?",
+   "o": [
+    "Reperfusion injury",
+    "Increased arterial perfusion",
+    "Ischemia caused by capillary occlusion",
+    "Impaired lymphatic flow"
+   ],
+   "a": 1,
+   "w": "The pathophysiology is ischemia from capillary occlusion, impaired lymphatic flow with accumulation of metabolic waste, reperfusion injury and deformation of tissue cells."
+  },
+  {
+   "i": "r033",
+   "t": "g-pi",
+   "q": "A stage 1 pressure injury shows:",
+   "o": [
+    "Blister with partial-thickness dermal loss",
+    "Slough covering the wound base",
+    "Intact skin with nonblanchable redness over a localized area, usually over a bony prominence",
+    "Full-thickness loss with exposed bone"
+   ],
+   "a": 2,
+   "w": "Stage 1: skin intact with nonblanchable redness of a localized area, usually over a bony prominence."
+  },
+  {
+   "i": "r034",
+   "t": "g-pi",
+   "q": "A stage 2 pressure injury shows:",
+   "o": [
+    "Exposed bone or tendon",
+    "Full-thickness tissue loss",
+    "Intact skin with redness",
+    "Blister or other break in the dermis with partial-thickness loss of dermis"
+   ],
+   "a": 3,
+   "w": "Stage 2: blister or other break in the dermis with partial-thickness loss of dermis."
+  },
+  {
+   "i": "r035",
+   "t": "g-pi",
+   "q": "A stage 3 pressure injury is characterized by:",
+   "o": [
+    "Full-thickness tissue loss with subcutaneous fat visible but no exposed bone, tendon or muscle",
+    "Intact skin with redness",
+    "Exposed bone or joint",
+    "Slough covering the base"
+   ],
+   "a": 0,
+   "w": "Stage 3: full-thickness tissue loss, subcutaneous fat may be visible but bone, tendon or muscle are not exposed; may include undermining and tunneling."
+  },
+  {
+   "i": "r036",
+   "t": "g-pi",
+   "q": "A stage 4 pressure injury involves:",
+   "o": [
+    "A discoloured area with intact skin",
+    "Full-thickness skin loss with involvement of bone, tendon or joint",
+    "Intact skin",
+    "Partial-thickness dermal loss"
+   ],
+   "a": 1,
+   "w": "Stage 4: full-thickness skin loss with involvement of bone, tendon or joint, often with undermining and tunneling; exposed bone or tendon is visible or palpable."
+  },
+  {
+   "i": "r037",
+   "t": "g-pi",
+   "q": "An unstageable pressure injury is one where:",
+   "o": [
+    "The skin is intact with redness",
+    "There is a blister",
+    "The base is covered by slough or eschar",
+    "There is exposed bone"
+   ],
+   "a": 2,
+   "w": "Unstageable: full-thickness tissue loss in which the base is covered by slough or eschar in the wound bed."
+  },
+  {
+   "i": "r038",
+   "t": "g-pi",
+   "q": "Suspected deep tissue injury presents as:",
+   "o": [
+    "An open ulcer with exposed bone",
+    "A blister",
+    "A slough-covered wound",
+    "A discoloured area with intact skin, caused by shear forces, with unknown depth"
+   ],
+   "a": 3,
+   "w": "Suspected deep tissue injury: depth unknown, a discoloured area with intact skin caused by shear forces."
+  },
+  {
+   "i": "r039",
+   "t": "g-pi",
+   "q": "The most important risk factor for pressure ulcers, according to the lecture's MCQ, is:",
+   "o": [
+    "Prolonged recumbency",
+    "Humid environment",
+    "Uncontrolled diabetes",
+    "Malnutrition"
+   ],
+   "a": 0,
+   "w": "The lecture's own MCQ on pressure ulcers asks for the most important risk factor, with prolonged recumbency as the answer among the listed options."
+  },
+  {
+   "i": "r040",
+   "t": "g-pi",
+   "q": "Which is a complication of a pressure injury?",
+   "o": [
+    "Asthma",
+    "Infection that can progress to osteomyelitis or septicemia",
+    "Hyperthyroidism",
+    "Nephrotic syndrome"
+   ],
+   "a": 1,
+   "w": "Complications: infection (local to bone causing osteomyelitis, or systemic causing septicemia), pain and disfigurement, prolonged hospitalization with slow recovery and increased death rates, and major hospital costs."
+  },
+  {
+   "i": "r041",
+   "t": "g-pi",
+   "q": "Prevention of pressure injuries includes:",
+   "o": [
+    "Keeping the patient still",
+    "Restricting fluids",
+    "Repositioning every 2 hours, pressure reducing devices and avoiding shear",
+    "Massaging the reddened area"
+   ],
+   "a": 2,
+   "w": "Prevention: repositioning every 2 hours, pressure reducing device, avoiding excessive moisture or skin dryness, avoiding shearing force, elevating the general condition, using lifting devices rather than dragging the patient, and using pillows to keep bony prominences free."
+  },
+  {
+   "i": "r042",
+   "t": "g-pi",
+   "q": "To transfer a bedridden patient, the carer should:",
+   "o": [
+    "Drag the patient quickly",
+    "Pull by the arms",
+    "Lift by the shoulders only",
+    "Use a lifting device rather than drag the patient"
+   ],
+   "a": 3,
+   "w": "Use lifting devices to move rather than drag the patient during transfer, to avoid shear force."
+  },
+  {
+   "i": "r043",
+   "t": "g-pi",
+   "q": "Local wound care of a pressure injury includes:",
+   "o": [
+    "Wound cleaning and surgical debridement, dressings and negative pressure therapy",
+    "Antibiotics alone",
+    "Bed rest only",
+    "Compression bandaging"
+   ],
+   "a": 0,
+   "w": "Local wound care: topical antiseptics, wound dressings, wound cleaning and surgical debridement, negative pressure injury therapy, biophysical agents (electric stimulation or electromagnetics) and surgical correction."
+  },
+  {
+   "i": "r044",
+   "t": "g-pi",
+   "q": "Which condition is in the differential diagnosis of a pressure injury?",
+   "o": [
+    "Otitis media",
+    "Incontinence-associated dermatitis",
+    "Appendicitis",
+    "Cataract"
+   ],
+   "a": 1,
+   "w": "Differential diagnosis: incontinence-associated dermatitis, venous insufficiency ulcer, arterial insufficiency ulcer and skin tears, differentiated by history, associated symptoms and detailed physical examination."
+  },
+  {
+   "i": "r050",
+   "t": "g-falls",
+   "q": "A fall is defined as:",
+   "o": [
+    "A seizure",
+    "An episode of vertigo",
+    "An event which results in a person coming to rest on the ground or floor or other lower level without known loss of consciousness",
+    "Any loss of consciousness"
+   ],
+   "a": 2,
+   "w": "A fall is an event which results in a person coming to rest on the ground or floor or other lower level without known loss of consciousness."
+  },
+  {
+   "i": "r051",
+   "t": "g-falls",
+   "q": "Polypharmacy is defined as the use of:",
+   "o": [
+    "2 or more drugs",
+    "10 or more drugs",
+    "Any drug in the elderly",
+    "5 or more drugs"
+   ],
+   "a": 3,
+   "w": "Polypharmacy, 5 or more drugs, contributes to the risk of falls."
+  },
+  {
+   "i": "r052",
+   "t": "g-falls",
+   "q": "Which group of drugs contributes to falls in the elderly?",
+   "o": [
+    "Antihypertensives, antipsychotics, antiarrhythmics and analgesics, especially opiates",
+    "Antibiotics only",
+    "Vitamins",
+    "Inhaled steroids"
+   ],
+   "a": 0,
+   "w": "Contributing drugs include antihypertensives especially vasodilators, antipsychotics, antiarrhythmics, analgesics especially opiates, diuretics, antidiabetic drugs, aminoglycosides, and psychoactive drugs especially antidepressants, antipsychotics and benzodiazepines."
+  },
+  {
+   "i": "r053",
+   "t": "g-falls",
+   "q": "Which is an extrinsic factor for falls?",
+   "o": [
+    "Visual impairment",
+    "An unfamiliar home and slippery surfaces",
+    "Dementia",
+    "Postural hypotension"
+   ],
+   "a": 1,
+   "w": "Extrinsic factors are environmental hazards such as lighting, flooring, stairs, kitchens, bathrooms and yards; risk is highest when the environment requires greater postural control and mobility, and when it is unfamiliar."
+  },
+  {
+   "i": "r054",
+   "t": "g-falls",
+   "q": "Which is a situational cause of falls?",
+   "o": [
+    "Delirium",
+    "Anaemia",
+    "Rushing to the bathroom",
+    "Vestibular disorder"
+   ],
+   "a": 2,
+   "w": "Situational examples: walking in stockings, high heels, rushing to the bathroom, rushing to answer the telephone or open the door."
+  },
+  {
+   "i": "r055",
+   "t": "g-falls",
+   "q": "One out of how many people who fall suffers a serious injury?",
+   "o": [
+    "One out of fifty",
+    "One out of two",
+    "One out of a hundred",
+    "One out of four"
+   ],
+   "a": 3,
+   "w": "One out of four people who fall suffers a serious injury; fractures and soft tissue injuries each occur in about 5%, and falls are the sixth leading cause of death."
+  },
+  {
+   "i": "r056",
+   "t": "g-falls",
+   "q": "A Timed Up and Go test score of what value indicates high risk of falls?",
+   "o": [
+    "14 seconds or more",
+    "5 seconds or more",
+    "25 seconds or more",
+    "Any measurable time"
+   ],
+   "a": 0,
+   "w": "A score of 14 seconds or more on the Timed Up and Go test indicates a high risk of falls."
+  },
+  {
+   "i": "r057",
+   "t": "g-falls",
+   "q": "Postural blood pressure should be measured:",
+   "o": [
+    "After exercise",
+    "Lying and 3 minutes after standing",
+    "Only lying",
+    "Only standing"
+   ],
+   "a": 1,
+   "w": "Vital signs include postural blood pressure lying and 3 minutes after standing."
+  },
+  {
+   "i": "r058",
+   "t": "g-falls",
+   "q": "Which is part of fall management?",
+   "o": [
+    "Restrict all activity",
+    "Admit to hospital routinely",
+    "Revise medications, treat osteoporosis, and refer to physiotherapy and occupational therapy",
+    "Sedate the patient"
+   ],
+   "a": 2,
+   "w": "Management: stabilise immediate problems, revise medications that may precipitate falling, treat the cause (usually multiple), treat osteoporosis, manage pain and anxiety, refer to physiotherapy and occupational therapy, and replace vitamin D if deficient."
+  },
+  {
+   "i": "r059",
+   "t": "g-falls",
+   "q": "Environmental modification to prevent falls includes:",
+   "o": [
+    "Removing all furniture",
+    "Keeping the floor wet",
+    "Using high heels",
+    "Adequate lighting, grab bars, raised toilet seats and removing throw rugs"
+   ],
+   "a": 3,
+   "w": "Environmental modification: adequate lighting, bathroom grab bars, raised toilet seats, removing throw rugs, avoiding slippery floors, and bed and chairs at a comfortable and safe height."
+  },
+  {
+   "i": "r060",
+   "t": "g-falls",
+   "q": "Fall prevention exercise programs include:",
+   "o": [
+    "Balance and stability exercises, such as standing and sitting on chairs of different heights",
+    "Only stretching",
+    "Bed rest",
+    "Passive movement"
+   ],
+   "a": 0,
+   "w": "Fall prevention programs benefit even elderly who have not fallen: balance and stability exercises such as standing and sitting on chairs of different heights, standing and marching on firm or foam surfaces with eyes open and closed, kicking a ball at a target, and walking on different surfaces under different lighting."
+  },
+  {
+   "i": "r061",
+   "t": "g-falls",
+   "q": "Assistive devices for a patient with gait and balance disturbance include:",
+   "o": [
+    "A walking stick only",
+    "Walker, crutches and canes",
+    "A wheelchair only",
+    "Bed rails only"
+   ],
+   "a": 1,
+   "w": "Assistive devices include walkers, crutches and canes, along with shoe modification."
+  },
+  {
+   "i": "r070",
+   "t": "g-osteo",
+   "q": "Osteoporosis is defined as:",
+   "o": [
+    "A deficiency of vitamin C in bone",
+    "A tumour of the bone marrow",
+    "A systemic skeletal disorder with low bone mass and micro-architectural deterioration leading to fragility and increased fracture risk",
+    "A focal infection of bone"
+   ],
+   "a": 2,
+   "w": "Osteoporosis is a systemic skeletal disorder characterized by low bone mass, micro-architectural deterioration of bone tissue leading to bone fragility and consequent increase in fracture risk. It is silent until complicated by fractures after minimal trauma."
+  },
+  {
+   "i": "r071",
+   "t": "g-osteo",
+   "q": "What proportion of women over 50 will experience an osteoporotic fracture in their remaining lifetime?",
+   "o": [
+    "1 in 10",
+    "1 in 20",
+    "1 in 2",
+    "1 in 3"
+   ],
+   "a": 3,
+   "w": "1 in 3 women and 1 in 5 men over age 50 will experience osteoporosis fractures in their remaining lifetimes."
+  },
+  {
+   "i": "r072",
+   "t": "g-osteo",
+   "q": "Which is a non-modifiable risk factor for primary osteoporosis?",
+   "o": [
+    "White or Asian race",
+    "Low body mass index",
+    "Current smoking",
+    "Physical inactivity"
+   ],
+   "a": 0,
+   "w": "Non-modifiable: age, gender (female), race (white and Asian), previous fragility fracture as an adult, early menopause, family history of fractures. Modifiable: physical inactivity, low BMI under 20, low dietary calcium, current smoking, alcohol abuse of 3 or more drinks per day."
+  },
+  {
+   "i": "r073",
+   "t": "g-osteo",
+   "q": "Which BMI value is a modifiable risk factor for osteoporosis?",
+   "o": [
+    "Above 25",
+    "Below 20",
+    "Below 30",
+    "Above 30"
+   ],
+   "a": 1,
+   "w": "Low body mass index, below 20, is a modifiable risk factor."
+  },
+  {
+   "i": "r074",
+   "t": "g-osteo",
+   "q": "Which daily alcohol intake is a risk factor for osteoporosis?",
+   "o": [
+    "Any alcohol at all",
+    "5 drinks per month",
+    "3 drinks per day or more",
+    "1 drink per week"
+   ],
+   "a": 2,
+   "w": "Alcohol abuse of 3 or more drinks per day is a modifiable risk factor."
+  },
+  {
+   "i": "r075",
+   "t": "g-osteo",
+   "q": "Bone mass after the mid 30s:",
+   "o": [
+    "Continues to increase until 60",
+    "Is constant until death",
+    "Declines only in men",
+    "Starts to decline slowly in both men and women until menopause, then falls faster in women for 8-10 years"
+   ],
+   "a": 3,
+   "w": "After the mid 30s bone mass starts to decline slowly in both sexes until menopause; for 8-10 years after menopause the rate of bone loss accelerates, then continues more slowly, which is why the disease is more prevalent among females."
+  },
+  {
+   "i": "r076",
+   "t": "g-osteo",
+   "q": "Postmenopausal osteoporosis (type I) occurs in women with:",
+   "o": [
+    "Estrogen deficiency",
+    "Hyperparathyroidism",
+    "Cushing disease",
+    "Chronic kidney disease"
+   ],
+   "a": 0,
+   "w": "Type I, postmenopausal osteoporosis, occurs in women with estrogen deficiency. Type II, senile osteoporosis, occurs in women and men as BMD declines with ageing. Secondary causes include hypogonadism, hyperparathyroidism, hyperthyroidism, Cushing disease, chronic liver disease, renal disease, vitamin D deficiency and diabetes."
+  },
+  {
+   "i": "r077",
+   "t": "g-osteo",
+   "q": "Senile osteoporosis (type II) occurs because:",
+   "o": [
+    "Of hyperthyroidism",
+    "Bone mineral density gradually declines with ageing in both sexes",
+    "Of estrogen deficiency alone",
+    "Of steroid therapy"
+   ],
+   "a": 1,
+   "w": "Senile osteoporosis occurs in women and men as bone mineral density gradually declines with ageing."
+  },
+  {
+   "i": "r078",
+   "t": "g-osteo",
+   "q": "The gold standard investigation for osteoporosis is:",
+   "o": [
+    "CT bone window",
+    "MRI of the spine",
+    "DXA (dual energy X-ray absorptiometry)",
+    "Plain radiograph"
+   ],
+   "a": 2,
+   "w": "DXA is the gold standard for diagnosis of osteoporosis."
+  },
+  {
+   "i": "r079",
+   "t": "g-osteo",
+   "q": "A T-score of -1.0 and above means:",
+   "o": [
+    "Osteopenia",
+    "Osteoporosis",
+    "Severe osteoporosis",
+    "Normal bone density"
+   ],
+   "a": 3,
+   "w": "T-score at or above -1.0 is normal; between -1.0 and -2.5 is osteopenia; at or below -2.5 is osteoporosis; at or below -2.5 with one or more fractures is severe or established osteoporosis."
+  },
+  {
+   "i": "r080",
+   "t": "g-osteo",
+   "q": "A T-score between -1.0 and -2.5 indicates:",
+   "o": [
+    "Osteopenia",
+    "Normal bone density",
+    "Osteoporosis",
+    "Severe osteoporosis"
+   ],
+   "a": 0,
+   "w": "A T-score between -1.0 and -2.5 is osteopenia."
+  },
+  {
+   "i": "r081",
+   "t": "g-osteo",
+   "q": "A T-score at or below -2.5 with a fragility fracture indicates:",
+   "o": [
+    "Secondary osteoporosis only",
+    "Severe or established osteoporosis",
+    "Osteopenia",
+    "Normal bone density"
+   ],
+   "a": 1,
+   "w": "A T-score at or below -2.5 with one or more fractures is severe or established osteoporosis."
+  },
+  {
+   "i": "r082",
+   "t": "g-osteo",
+   "q": "BMD screening is indicated for:",
+   "o": [
+    "Only women with fractures",
+    "Only patients on steroids",
+    "Women aged 65 and above and men aged 70 and above, regardless of risk factors",
+    "All adults over 30"
+   ],
+   "a": 2,
+   "w": "Indications: women 65 and over and men 70 and over regardless of risk factors; younger postmenopausal women, women in the menopausal transition and men 50-69 with clinical risk factors; adults who fracture after age 50; adults with causes of secondary osteoporosis, especially glucocorticoids at 5 mg prednisone daily or more for 3 months or longer."
+  },
+  {
+   "i": "r083",
+   "t": "g-osteo",
+   "q": "Which tool estimates the 10-year risk of hip or major osteoporotic fracture?",
+   "o": [
+    "FRAIL scale",
+    "CHA2DS2-VASc",
+    "CURB-65",
+    "FRAX"
+   ],
+   "a": 3,
+   "w": "FRAX is the WHO fracture risk assessment tool, a free online tool that estimates the 10-year hip or major osteoporotic fracture risk."
+  },
+  {
+   "i": "r084",
+   "t": "g-osteo",
+   "q": "Non-pharmacological measures in osteoporosis include:",
+   "o": [
+    "Resistance and weight bearing exercise, adequate calcium and vitamin D, avoiding smoking and alcohol, and falls prevention",
+    "Complete bed rest",
+    "High caffeine intake",
+    "Sodium loading"
+   ],
+   "a": 0,
+   "w": "Non-pharmacological: strength training and weight bearing exercise improve bone density of the exercised bones, avoid smoking, alcohol and caffeine, adequate calcium intake of 1200-1500 mg a day and adequate vitamin D, decrease caffeine and sodium in the diet (they cause hypercalciuria), and prevent falls."
+  },
+  {
+   "i": "r085",
+   "t": "g-osteo",
+   "q": "The recommended daily calcium intake in osteoporosis is:",
+   "o": [
+    "800 mg only",
+    "1200-1500 mg",
+    "400-600 mg",
+    "2000-2500 mg"
+   ],
+   "a": 1,
+   "w": "Adequate calcium intake is 1200-1500 mg a day with adequate vitamin D."
+  },
+  {
+   "i": "r086",
+   "t": "g-osteo",
+   "q": "First-line pharmacological treatment of osteoporosis is:",
+   "o": [
+    "Raloxifene",
+    "Teriparatide",
+    "Bisphosphonates, in the absence of contraindications",
+    "Calcitonin"
+   ],
+   "a": 2,
+   "w": "Bisphosphonates are first line in the absence of contraindications; they decrease osteoclastic activity (alendronate, risedronate)."
+  },
+  {
+   "i": "r087",
+   "t": "g-osteo",
+   "q": "How should a bisphosphonate be taken?",
+   "o": [
+    "With food at bedtime",
+    "Lying down after the dose",
+    "With a calcium tablet at the same time",
+    "On an empty stomach with a full glass of water, remaining upright and not lying down for at least 30 minutes"
+   ],
+   "a": 3,
+   "w": "Take on an empty stomach with a full glass of water and remain upright, avoiding lying down for at least 30 minutes (60 minutes for ibandronate) to reduce the risk of esophageal irritation. Adequate calcium and vitamin D are essential for effectiveness, and it is contraindicated in renal failure."
+  },
+  {
+   "i": "r088",
+   "t": "g-osteo",
+   "q": "A rare side effect of bisphosphonates is:",
+   "o": [
+    "Osteonecrosis of the jaw and atypical femur fractures",
+    "Hair loss",
+    "Cataract",
+    "Renal stones only"
+   ],
+   "a": 0,
+   "w": "Side effects: gastrointestinal issues such as nausea, abdominal pain and reflux, musculoskeletal pain, and rarely osteonecrosis of the jaw and atypical femur fractures."
+  },
+  {
+   "i": "r089",
+   "t": "g-osteo",
+   "q": "Denosumab is:",
+   "o": [
+    "A SERM",
+    "A monoclonal antibody that inhibits osteoclasts, given every 6 months subcutaneously",
+    "A bisphosphonate given daily",
+    "An anabolic hormone"
+   ],
+   "a": 1,
+   "w": "Denosumab is a monoclonal antibody that inhibits osteoclasts, administered every 6 months subcutaneously; monitor for hypocalcemia, and supplement calcium and vitamin D."
+  },
+  {
+   "i": "r090",
+   "t": "g-osteo",
+   "q": "Teriparatide (PTH) acts as:",
+   "o": [
+    "A vitamin D analogue",
+    "A calcium supplement",
+    "An anabolic agent that increases bone formation",
+    "An antiresorptive agent"
+   ],
+   "a": 2,
+   "w": "Parathyroid hormone (teriparatide) is anabolic, increasing bone formation. Romosozumab also works mainly by increasing new bone formation, but carries an increased risk of heart attack, stroke and cardiovascular death."
+  },
+  {
+   "i": "r091",
+   "t": "g-osteo",
+   "q": "Raloxifene, a SERM, has which side effects?",
+   "o": [
+    "Osteonecrosis of the jaw",
+    "Hypocalcemia",
+    "Nephrotoxicity",
+    "Hot flushes and increased risk of venous thromboembolism"
+   ],
+   "a": 3,
+   "w": "Raloxifene side effects: hot flushes and increased risk of venous thromboembolism. Calcitonin inhibits bone resorption by decreasing osteoclastic activity, with an increased risk of malignancies in treated patients."
+  },
+  {
+   "i": "r100",
+   "t": "g-delirium",
+   "q": "Delirium is defined as:",
+   "o": [
+    "A disturbance in attention and awareness developing over hours to a few days and fluctuating in severity",
+    "A progressive decline in cognition over months",
+    "A loss of consciousness",
+    "A psychiatric psychosis"
+   ],
+   "a": 0,
+   "w": "Delirium is a disturbance in attention and awareness that develops over a short period (hours to a few days), represents a change from baseline, and tends to fluctuate in severity during the day."
+  },
+  {
+   "i": "r101",
+   "t": "g-delirium",
+   "q": "Delirium is common: it affects what proportion of medical and surgical ward elderly patients?",
+   "o": [
+    "Only patients with dementia",
+    "A substantial proportion, and 9-16% of nursing home residents and 10-15% of community dwelling elderly",
+    "Less than 1%",
+    "About half of all adults"
+   ],
+   "a": 1,
+   "w": "The lecture highlights why a case of delirium must not be missed: 9-16% of nursing home residents and 10-15% of community dwelling elderly, plus a large share of elderly on medical and surgical wards."
+  },
+  {
+   "i": "r102",
+   "t": "g-delirium",
+   "q": "Which is a predisposing factor for delirium?",
+   "o": [
+    "High educational level",
+    "Regular exercise",
+    "Older age, dementia, depression and alcohol abuse",
+    "Young age"
+   ],
+   "a": 2,
+   "w": "Predisposing factors: older age, functional impairment, comorbidity or severity of illness, sensory impairment, dementia, depression, history of delirium and alcohol abuse."
+  },
+  {
+   "i": "r103",
+   "t": "g-delirium",
+   "q": "In the D.E.L.I.R.I.U.M. mnemonic, the first D stands for:",
+   "o": [
+    "Dementia",
+    "Delirium",
+    "Dysphagia",
+    "Drugs and dehydration"
+   ],
+   "a": 3,
+   "w": "D.E.L.I.R.I.U.M.: Drugs and Dehydration; Electrolyte disturbance and Environment; Lack of drug (withdrawal of sedatives and hypnotics); Infection; Reduced sensations; Immobility and Intracranial problem; Urinary retention and Fecal impaction; Metabolic and Myocardial causes."
+  },
+  {
+   "i": "r104",
+   "t": "g-delirium",
+   "q": "In the D.E.L.I.R.I.U.M. mnemonic, L stands for:",
+   "o": [
+    "Lack of drug, such as withdrawal of sedatives and hypnotics",
+    "Liver failure",
+    "Lumbar puncture",
+    "Low sodium"
+   ],
+   "a": 0,
+   "w": "L is lack of drug, meaning withdrawal of sedatives and hypnotics."
+  },
+  {
+   "i": "r105",
+   "t": "g-delirium",
+   "q": "Which tool is used for delirium screening?",
+   "o": [
+    "Visual analogue scale",
+    "Confusion Assessment Method (CAM)",
+    "Timed Up and Go",
+    "Mini-Cog"
+   ],
+   "a": 1,
+   "w": "Delirium screening uses the Confusion Assessment Method (CAM), alongside MMSE and investigations."
+  },
+  {
+   "i": "r106",
+   "t": "g-delirium",
+   "q": "A CAM positive result requires:",
+   "o": [
+    "All four features",
+    "Only feature 2",
+    "Features 1 and 2 plus either feature 3 or feature 4",
+    "Feature 1 alone"
+   ],
+   "a": 2,
+   "w": "CAM features: 1 acute onset and fluctuating course, 2 inattention, 3 disorganized thinking, 4 altered level of consciousness. If features 1 and 2 and either 3 or 4 are present, delirium is suggested."
+  },
+  {
+   "i": "r107",
+   "t": "g-delirium",
+   "q": "Which is feature 2 of the CAM?",
+   "o": [
+    "Disorganized thinking",
+    "Altered level of consciousness",
+    "Acute onset",
+    "Inattention"
+   ],
+   "a": 3,
+   "w": "Feature 2 is inattention: difficulty focusing attention, being easily distracted or having difficulty keeping track of what is being said."
+  },
+  {
+   "i": "r108",
+   "t": "g-delirium",
+   "q": "Compared with dementia, delirium has:",
+   "o": [
+    "A rapid onset over hours to days with a fluctuating course",
+    "An insidious onset over months",
+    "A progressive irreversible course",
+    "A normal level of consciousness"
+   ],
+   "a": 0,
+   "w": "Delirium: rapid onset (hours to days), fluctuating course with sundowning, reversible over days to weeks, altered consciousness, significant inattention, impaired immediate recall, hyperactive or hypoactive psychomotor changes and often reversed sleep-wake cycle."
+  },
+  {
+   "i": "r109",
+   "t": "g-delirium",
+   "q": "Delirium is managed by:",
+   "o": [
+    "Discharge home",
+    "Identifying and removing or treating the underlying cause, with supportive measures and control of disruptive behaviour",
+    "Sedation as first line",
+    "Long term antipsychotics"
+   ],
+   "a": 1,
+   "w": "Management: delirium is preventable; identify and remove or treat the underlying cause, provide general supportive measures, and control disruptive behaviour."
+  },
+  {
+   "i": "r110",
+   "t": "g-delirium",
+   "q": "Which is a type of delirium by psychomotor activity?",
+   "o": [
+    "Primary or secondary",
+    "Cortical or subcortical",
+    "Hyperactive or hypoactive",
+    "Acute or chronic"
+   ],
+   "a": 2,
+   "w": "Delirium may be hyperactive or hypoactive, and its sleep-wake cycle is often reversed."
+  },
+  {
+   "i": "r120",
+   "t": "g-dementia",
+   "q": "According to DSM-5, major neurocognitive disorder (dementia) is defined as:",
+   "o": [
+    "Any memory complaint",
+    "A transient confusional state",
+    "A loss of consciousness",
+    "Significant decline in one or more cognitive domains severe enough to result in functional decline"
+   ],
+   "a": 3,
+   "w": "Dementia, major neurocognitive disorder in DSM-5, is a disorder causing significant decline in one or more cognitive domains severe enough to result in functional decline, not resulting from impairment of the level of consciousness."
+  },
+  {
+   "i": "r121",
+   "t": "g-dementia",
+   "q": "Mild cognitive impairment (MCI) is:",
+   "o": [
+    "Cognitive decline beyond normal ageing but without significant functional decline",
+    "Dementia with functional decline",
+    "Delirium",
+    "Normal ageing"
+   ],
+   "a": 0,
+   "w": "MCI is a cognitive decline beyond normal ageing but without significant functional decline."
+  },
+  {
+   "i": "r122",
+   "t": "g-dementia",
+   "q": "Which is a progressive dementia?",
+   "o": [
+    "Depression",
+    "Alzheimer's disease, vascular dementia, Lewy body dementia and frontotemporal dementia",
+    "Hypothyroidism",
+    "Subdural haematoma"
+   ],
+   "a": 1,
+   "w": "Progressive dementias: Alzheimer's (cortical), vascular, Lewy body (cortical and subcortical features) and frontotemporal (cortical); it can be mixed."
+  },
+  {
+   "i": "r123",
+   "t": "g-dementia",
+   "q": "Which condition is a dementia-like (reversible) cause?",
+   "o": [
+    "Vascular dementia",
+    "Lewy body dementia",
+    "Hypothyroidism, subdural haematoma, depression and normal pressure hydrocephalus",
+    "Alzheimer's disease"
+   ],
+   "a": 2,
+   "w": "Reversible dementia-like conditions: infections and immune disorders, metabolic and endocrine abnormalities such as hypothyroidism, subdural haematomas, depression, brain tumours and normal pressure hydrocephalus."
+  },
+  {
+   "i": "r124",
+   "t": "g-dementia",
+   "q": "Which disorders are linked to dementia?",
+   "o": [
+    "Hypothyroidism only",
+    "Depression only",
+    "Vitamin D deficiency",
+    "Huntington's disease, traumatic brain injury and Parkinson's disease"
+   ],
+   "a": 3,
+   "w": "Other disorders linked to dementia: Huntington's disease, traumatic brain injury and Parkinson's disease."
+  },
+  {
+   "i": "r125",
+   "t": "g-dementia",
+   "q": "The earliest and most characteristic symptom of dementia is:",
+   "o": [
+    "Memory loss, especially short term memory loss of recent events",
+    "Tremor",
+    "Visual loss",
+    "Weakness"
+   ],
+   "a": 0,
+   "w": "Symptoms: memory loss especially short term memory loss of recent events, difficulty carrying out normal routine tasks, judgement problems, attention and concentration problems, language problems, and psychological and behavioural problems."
+  },
+  {
+   "i": "r126",
+   "t": "g-dementia",
+   "q": "Cognitive assessment tools in dementia evaluation include:",
+   "o": [
+    "GALS",
+    "MMSE and Mini-Cog",
+    "CAM and Timed Up and Go",
+    "FRAX and DXA"
+   ],
+   "a": 1,
+   "w": "Evaluation uses the comprehensive geriatric assessment involving the caregiver, cognitive assessment tools such as MMSE and Mini-Cog, and investigations."
+  },
+  {
+   "i": "r127",
+   "t": "g-dementia",
+   "q": "Non-pharmacological treatment of dementia includes:",
+   "o": [
+    "Bed rest",
+    "Sedation",
+    "Cognitive rehabilitation (reality orientation, memory retraining, cognitive training), caregiver training and sensory stimulation",
+    "Antipsychotics alone"
+   ],
+   "a": 2,
+   "w": "Non-pharmacological: cognitive rehabilitation with reality orientation, memory retraining and cognitive training; caregiver training; sensory stimulation such as music and light therapy; psychosocial interventions."
+  },
+  {
+   "i": "r128",
+   "t": "g-dementia",
+   "q": "Cholinesterase inhibitors such as donepezil are used in:",
+   "o": [
+    "Severe dementia only",
+    "Delirium",
+    "Depression",
+    "Mild to moderate dementia"
+   ],
+   "a": 3,
+   "w": "Pharmacological treatment: cholinesterase inhibitors for mild to moderate cases such as donepezil 5 mg, an NMDA receptor antagonist (memantine 5 mg), and antipsychotics or antidepressants for behavioural and psychological symptoms."
+  },
+  {
+   "i": "r129",
+   "t": "g-dementia",
+   "q": "Memantine acts as:",
+   "o": [
+    "An NMDA receptor antagonist",
+    "A cholinesterase inhibitor",
+    "A dopamine agonist",
+    "An SSRI"
+   ],
+   "a": 0,
+   "w": "Memantine is an NMDA receptor antagonist."
+  },
+  {
+   "i": "r130",
+   "t": "g-dementia",
+   "q": "Regarding prevention of dementia, the lecture states:",
+   "o": [
+    "Prevention is impossible at any age",
+    "It is not certain what prevents dementia, but healthy lifestyle choices may reduce risk",
+    "Dementia is fully preventable with drugs",
+    "Only genetics matter"
+   ],
+   "a": 1,
+   "w": "We do not yet know for certain what, if anything, can prevent dementia, but healthy lifestyle choices may reduce risk: control blood pressure, sleep well, eat a healthy diet, keep physically active and connect with family and friends."
+  },
+  {
+   "i": "r131",
+   "t": "g-dementia",
+   "q": "Neurotransmitter changes described in dementia include:",
+   "o": [
+    "Reduced dopamine only",
+    "Increased GABA only",
+    "Reduced acetylcholine and increased glutamate",
+    "Increased acetylcholine only"
+   ],
+   "a": 2,
+   "w": "The aetiology slide describes neurotransmitter changes with reduced acetylcholine and increased glutamate."
+  },
+  {
+   "i": "r140",
+   "t": "g-atypical",
+   "q": "An atypical presentation in an older adult means:",
+   "o": [
+    "The disease is always milder",
+    "The disease is always asymptomatic",
+    "The patient is exaggerating",
+    "The disease state is missing some of the traditional core features usually seen in younger patients"
+   ],
+   "a": 3,
+   "w": "An older adult may present with a disease state that is missing some of the traditional core features of the illness usually seen in younger patients."
+  },
+  {
+   "i": "r141",
+   "t": "g-atypical",
+   "q": "Which is a specific atypical presentation in the elderly?",
+   "o": [
+    "Falls, delirium, weakness, immobility and incontinence",
+    "Fever and rash",
+    "Chest pain and cough",
+    "Jaundice and ascites"
+   ],
+   "a": 0,
+   "w": "Specific atypical presentations: falls, weakness, delirium, immobility and incontinence."
+  },
+  {
+   "i": "r142",
+   "t": "g-atypical",
+   "q": "Why do older adults present atypically?",
+   "o": [
+    "Because diseases are different",
+    "Physiological changes in thermoregulation, the respiratory passages, immune dysregulation and central nervous system changes",
+    "Because they take fewer medicines",
+    "Because they are fitter"
+   ],
+   "a": 1,
+   "w": "Reasons include changes in thermoregulation, changes within the respiratory passages, immune dysregulation affecting T cells and antibodies, and central nervous system changes."
+  },
+  {
+   "i": "r143",
+   "t": "g-atypical",
+   "q": "Risk factors for atypical presentation include:",
+   "o": [
+    "Single disease only",
+    "No medication",
+    "Age 85 or older, multimorbidity, polypharmacy and cognitive or functional impairment",
+    "Young age"
+   ],
+   "a": 2,
+   "w": "Risk factors: increasing age especially 85 or older, multiple medical conditions (multimorbidity), multiple medications (polypharmacy), and cognitive or functional impairment."
+  },
+  {
+   "i": "r144",
+   "t": "g-atypical",
+   "q": "Atypical symptoms of ischaemic heart disease in the elderly include:",
+   "o": [
+    "Classic central crushing chest pain only",
+    "Only palpitations",
+    "Only syncope",
+    "Epigastric pain, attacks of dyspnoea, back pain, jaw pain and right shoulder pain"
+   ],
+   "a": 3,
+   "w": "Atypical IHD symptoms listed: epigastric pain, attacks of dyspnoea, attacks of back pain, attacks of jaw pain and attacks of right shoulder pain."
+  },
+  {
+   "i": "r145",
+   "t": "g-atypical",
+   "q": "Atypical presentation of hyperthyroidism in the elderly may include:",
+   "o": [
+    "Tremors, skin changes, tachycardia and eye signs instead of the traditional core features",
+    "Weight gain and cold intolerance only",
+    "Only a goitre",
+    "Only diarrhoea"
+   ],
+   "a": 0,
+   "w": "Atypical hyperthyroidism may present with tremors, skin changes, tachycardia and eye signs, and relief from chronic constipation may be the only presenting feature."
+  },
+  {
+   "i": "r146",
+   "t": "g-atypical",
+   "q": "Atypical presentation is significant because it is predictive of:",
+   "o": [
+    "No complications",
+    "Delay in diagnosis, misdiagnosis, mismanagement, future functional decline and increased mortality",
+    "A milder disease course",
+    "Faster recovery"
+   ],
+   "a": 1,
+   "w": "Atypical presentation predicts delay in diagnosis, misdiagnosis, mismanagement, future functional decline in community elderly and increased mortality."
+  },
+  {
+   "i": "r147",
+   "t": "g-atypical",
+   "q": "In the lecture's two-patient comparison, the 85-year-old woman with pneumonia presented with:",
+   "o": [
+    "Chest pain and haemoptysis",
+    "Diarrhoea and vomiting",
+    "Weakness, anorexia, becoming bedridden and falls",
+    "Cough, expectoration and fever"
+   ],
+   "a": 2,
+   "w": "The 85-year-old diabetic hypertensive woman presented with weakness, anorexia, becoming bedridden and falls, and sought care two weeks after the illness began, so her prognosis was worse than the younger patient with classic cough, expectoration and fever."
   }
  ],
  "cases": [
