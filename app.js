@@ -1,4 +1,4 @@
-/* باطنة — أسئلة النورو : app engine */
+/* Batna — Internal Medicine : app engine */
 (function () {
   "use strict";
 
@@ -6,6 +6,9 @@
   var byId = {}, topicById = {};
   D.mcq.forEach(function (q) { byId[q.i] = q; });
   D.topics.forEach(function (t) { topicById[t.id] = t; });
+
+  var BRANCH = { neuro: "Neuro" };
+  function branchOf(c) { return c.b || "neuro"; }
 
   var LS_WRONG = "neuro.wrong.v1";
   var LS_LAST = "neuro.last.v1";
@@ -17,15 +20,9 @@
   function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   var wrong = readJSON(LS_WRONG, {});
-  function wrongIds() {
-    return Object.keys(wrong).filter(function (k) { return byId[k]; });
-  }
-  function markWrong(id) {
-    if (!wrong[id]) { wrong[id] = { ts: Date.now() }; writeJSON(LS_WRONG, wrong); }
-  }
-  function clearWrong(id) {
-    if (wrong[id]) { delete wrong[id]; writeJSON(LS_WRONG, wrong); }
-  }
+  function wrongIds() { return Object.keys(wrong).filter(function (k) { return byId[k]; }); }
+  function markWrong(id) { if (!wrong[id]) { wrong[id] = { ts: Date.now() }; writeJSON(LS_WRONG, wrong); } }
+  function clearWrong(id) { if (wrong[id]) { delete wrong[id]; writeJSON(LS_WRONG, wrong); } }
 
   var view = document.getElementById("view");
   var bar = document.getElementById("bar");
@@ -48,7 +45,6 @@
 
   /* ---------------- navigation ---------------- */
   var stack = [{ n: "home" }];
-
   function top() { return stack[stack.length - 1]; }
   function go(route) {
     stack.push(route);
@@ -56,14 +52,11 @@
     render(true);
     window.scrollTo(0, 0);
   }
-  function back() {
-    if (stack.length > 1) history.back();
-  }
+  function back() { if (stack.length > 1) history.back(); }
   window.addEventListener("popstate", function () {
     if (stack.length > 1) { stack.pop(); render(true); }
   });
 
-  /* edge-swipe back: drag in from either screen edge */
   (function () {
     var sx = 0, sy = 0, tracking = false, edge = 0;
     document.addEventListener("touchstart", function (e) {
@@ -88,10 +81,9 @@
     opts = opts || {};
     var h = "";
     if (opts.back !== false && stack.length > 1) {
-      h += '<button class="iconbtn" data-act="back" aria-label="رجوع">&#8592;</button>';
+      h += '<button class="iconbtn" data-act="back" aria-label="Back">&#8592;</button>';
     }
     h += '<div><h1>' + esc(title) + "</h1>" + (sub ? '<div class="sub">' + esc(sub) + "</div>" : "") + "</div>";
-    if (opts.right) h += opts.right;
     bar.innerHTML = h;
   }
   function setProgress(cur, total) {
@@ -102,69 +94,67 @@
 
   /* ---------------- screens ---------------- */
   function screenHome() {
-    setBar("باطنة", "أسئلة النورو", { back: false });
+    setBar("Batna", "Internal medicine", { back: false });
     setProgress(0, 0);
     var mc = D.mcq.length, cc = D.cases.length, wc = wrongIds().length;
-    var h = '<div class="hero fade">'
-      + "<h2>ذاكر النورو بالسؤال</h2>"
-      + '<p>الأسئلة والحالات من ملفاتك انت.</p></div>';
+    var h = '<div class="hero fade"><h2>Revise by question</h2>'
+      + "<p>Built from your own lecture files and case set.</p></div>";
     h += '<div class="tiles">';
     h += '<button class="tile" data-act="mcq">'
-      + '<span class="txt"><span class="t">أسئلة اختيار من متعدد</span>'
-      + '<span class="d">٤ اختيارات · الإجابة الصح وليه · نتيجة في الآخر</span></span>'
+      + '<span class="txt"><span class="t">Multiple choice</span>'
+      + '<span class="d">4 options · right answer and why · score at the end</span></span>'
       + '<span class="count' + (mc ? "" : " zero") + '">' + mc + "</span></button>";
-    h += '<button class="tile" data-act="cases">'
-      + '<span class="txt"><span class="t">الحالات</span>'
-      + '<span class="d">التشخيص · التحاليل · العلاج</span></span>'
+    h += '<button class="tile" data-act="branches">'
+      + '<span class="txt"><span class="t">Cases</span>'
+      + '<span class="d">Diagnosis · investigations · treatment</span></span>'
       + '<span class="count' + (cc ? "" : " zero") + '">' + cc + "</span></button>";
     h += '<button class="tile' + (wc ? " warn" : "") + '" data-act="wrong">'
-      + '<span class="txt"><span class="t">غلطاتي</span>'
-      + '<span class="d">كل سؤال غلطت فيه بيتحفظ هنا</span></span>'
+      + '<span class="txt"><span class="t">My mistakes</span>'
+      + '<span class="d">Every question you get wrong is kept here</span></span>'
       + '<span class="count' + (wc ? "" : " zero") + '">' + wc + "</span></button>";
     h += "</div>";
     h += '<div class="muted" style="margin-top:28px;text-align:center;line-height:2">'
-      + "المصدر: محاضرات النورو الثمانية وملف الحالات بتاعك.<br>الأبليكيشن شغال من غير نت بعد أول فتحة.</div>";
+      + "Source: your eight neuro lectures and your case file.<br>Works offline after the first open.</div>";
     view.innerHTML = h;
   }
 
   function screenMcqTopics() {
-    setBar("أسئلة MCQ", "اختار موضوع أو ابدأ الكل");
+    setBar("Multiple choice", "Pick a topic or take them all");
     setProgress(0, 0);
     var h = '<button class="tile" data-act="start" data-topic="all" style="margin-top:6px">'
-      + '<span class="badge">الكل</span><span class="txt"><span class="t">كل الأسئلة</span>'
-      + '<span class="d">' + D.mcq.length + " سؤال بالترتيب</span></span>"
+      + '<span class="txt"><span class="t">All questions</span>'
+      + '<span class="d">' + D.mcq.length + " questions in order</span></span>"
       + '<span class="chev">&#8250;</span></button>';
-    h += '<div class="section-title">بالموضوع</div><div class="rows">';
+    h += '<div class="section-title">By topic</div><div class="rows">';
     D.topics.forEach(function (t) {
       var n = D.mcq.filter(function (q) { return q.t === t.id; }).length;
       if (!n) return;
       h += '<button class="row" data-act="start" data-topic="' + t.id + '">'
-        + '<span class="rt"><span class="rname">' + esc(t.name) + "</span>"
-        + '<span class="rmeta">' + esc(t.ar) + "</span></span>"
+        + '<span class="rt"><span class="rname">' + esc(t.name) + "</span></span>"
         + '<span class="cnt">' + n + "</span></button>";
     });
     h += "</div>";
     view.innerHTML = h;
   }
 
-  var run = null; /* current run state */
+  var run = null;
 
   function startRun(ids, mode) {
-    if (!ids.length) { toast("مفيش أسئلة هنا"); return; }
+    if (!ids.length) { toast("Nothing here yet"); return; }
     run = { ids: ids, i: 0, picked: null, right: 0, answers: [], mode: mode || "topic" };
     go({ n: "run" });
   }
 
   function screenRun() {
     var q = byId[run.ids[run.i]];
-    var t = topicById[q.t] || { name: q.t, ar: "" };
+    var t = topicById[q.t] || { name: q.t };
     var total = run.ids.length;
-    setBar("سؤال " + (run.i + 1) + " من " + total, t.name);
+    setBar("Question " + (run.i + 1) + " of " + total, t.name);
     setProgress(run.i + (run.picked === null ? 0 : 1), total);
     var h = '<div class="fade">';
     h += '<div class="qmeta"><span class="tag">' + esc(t.name) + "</span>"
-      + (run.mode === "wrong" ? '<span class="tag soft">مراجعة غلطاتي</span>' : "")
-      + (run.mode === "all" ? '<span class="tag soft">الكل</span>' : "") + "</div>";
+      + (run.mode === "wrong" ? '<span class="tag soft">Reviewing mistakes</span>' : "")
+      + (run.mode === "all" ? '<span class="tag soft">All</span>' : "") + "</div>";
     h += '<p class="qtext en">' + nl2br(q.q) + "</p>";
     h += '<div class="opts">';
     q.o.forEach(function (o, idx) {
@@ -183,10 +173,10 @@
     if (run.picked !== null) {
       var ok = run.picked === q.a;
       h += '<div class="verdict ' + (ok ? "ok" : "bad") + '">'
-        + (ok ? "&#10003; صح" : "&#10007; غلط") + "</div>";
-      h += '<div class="why"><span class="wl">ليه؟</span><div class="whytext">' + nl2br(q.w) + "</div></div>";
+        + (ok ? "&#10003; Correct" : "&#10007; Wrong") + "</div>";
+      h += '<div class="why"><span class="wl">Why</span><div class="whytext">' + nl2br(q.w) + "</div></div>";
       h += '<button class="btn" data-act="next">'
-        + (run.i + 1 < total ? "السؤال اللي بعده" : "شوف النتيجة") + "</button>";
+        + (run.i + 1 < total ? "Next question" : "See score") + "</button>";
     }
     h += '<div class="bottompad"></div></div>';
     view.innerHTML = h;
@@ -199,10 +189,7 @@
     var ok = idx === q.a;
     if (ok) {
       run.right++;
-      if (run.mode === "wrong" && wrong[q.i]) {
-        clearWrong(q.i);
-        toast("اتشال من غلطاتي");
-      }
+      if (run.mode === "wrong" && wrong[q.i]) { clearWrong(q.i); toast("Removed from your mistakes"); }
     } else {
       markWrong(q.i);
     }
@@ -224,98 +211,119 @@
   }
 
   function screenResult(route) {
-    setBar("النتيجة", null);
+    setBar("Score");
     setProgress(1, 1);
     var pct = route.total ? Math.round((route.right / route.total) * 100) : 0;
     var h = '<div class="score fade"><div class="big">' + route.right + " / " + route.total + "</div>"
-      + '<div class="lbl">' + pct + "% صح</div></div>";
+      + '<div class="lbl">' + pct + "% correct</div></div>";
     if (route.wrongIds.length) {
-      h += '<div class="card"><div class="muted" style="margin-bottom:8px">الأسئلة اللي غلطت فيها اتحفظت في غلطاتي:</div><div class="rows">';
+      h += '<div class="card"><div class="muted" style="margin-bottom:8px">These went into My mistakes:</div><div class="rows">';
       route.wrongIds.forEach(function (id) {
         var q = byId[id], t = topicById[q.t] || { name: "" };
         h += '<div class="row" style="cursor:default"><span class="rt"><span class="rname" style="font-weight:500">'
-          + esc(q.q.length > 90 ? q.q.slice(0, 90) + "…" : q.q) + "</span>"
+          + esc(q.q.length > 90 ? q.q.slice(0, 90) + "..." : q.q) + "</span>"
           + '<span class="rmeta">' + esc(t.name) + "</span></span></div>";
       });
       h += "</div></div>";
-      h += '<button class="btn soft" data-act="wrong">راجع غلطاتي دلوقتي</button>';
+      h += '<button class="btn soft" data-act="wrong">Review my mistakes</button>';
     } else {
-      h += '<div class="card"><div style="text-align:center;padding:6px 0">كلهم صح. تمام.</div></div>';
+      h += '<div class="card"><div style="text-align:center;padding:6px 0">All correct.</div></div>';
     }
-    h += '<button class="btn" data-act="home">رجوع للرئيسية</button>';
+    h += '<button class="btn" data-act="home">Back to home</button>';
     view.innerHTML = h;
   }
 
   function screenWrong() {
-    setBar("غلطاتي", "الأسئلة اللي غلطت فيها");
+    setBar("My mistakes", "Questions you got wrong");
     setProgress(0, 0);
     var ids = wrongIds();
     if (!ids.length) {
-      view.innerHTML = '<div class="empty">لسه مفيش غلطات.<br>أي سؤال تغلط فيه في MCQ هيتحفظ هنا وتقدر تراجعه.</div>';
+      view.innerHTML = '<div class="empty">No mistakes yet.<br>Any question you get wrong in the MCQs is kept here.</div>';
       return;
     }
-    var h = '<button class="btn" data-act="redo">ابدأ مراجعة غلطاتي (' + ids.length + ")</button>";
-    h += '<div class="section-title">الأسئلة</div><div class="rows">';
+    var h = '<button class="btn" data-act="redo">Review mistakes (' + ids.length + ")</button>";
+    h += '<div class="section-title">Questions</div><div class="rows">';
     ids.forEach(function (id) {
       var q = byId[id], t = topicById[q.t] || { name: "" };
       h += '<button class="row" data-act="openwrong" data-id="' + id + '">'
-        + '<span class="rt"><span class="rname" style="font-weight:500" dir="auto">'
-        + esc(q.q.length > 100 ? q.q.slice(0, 100) + "…" : q.q) + "</span>"
+        + '<span class="rt"><span class="rname" style="font-weight:500">'
+        + esc(q.q.length > 100 ? q.q.slice(0, 100) + "..." : q.q) + "</span>"
         + '<span class="rmeta">' + esc(t.name) + "</span></span>"
         + '<span class="chev">&#8250;</span></button>';
     });
     h += "</div>";
-    h += '<button class="btn ghost" data-act="clearwrong" style="margin-top:18px">امسح غلطاتي كلها</button>';
+    h += '<button class="btn ghost" data-act="clearwrong" style="margin-top:18px">Clear all mistakes</button>';
     view.innerHTML = h;
   }
 
   function screenWrongItem(route) {
     var q = byId[route.id];
     var t = topicById[q.t] || { name: "" };
-    setBar("سؤال من غلطاتي", t.name);
+    setBar("My mistakes", t.name);
     setProgress(0, 0);
     var h = '<div class="fade"><div class="qmeta"><span class="tag">' + esc(t.name) + "</span></div>";
-    h += '<p class="qtext en">' + nl2br(q.q) + "</p><div class=\"opts\">";
+    h += '<p class="qtext en">' + nl2br(q.q) + '</p><div class="opts">';
     q.o.forEach(function (o, idx) {
       var cls = "opt" + (idx === q.a ? " correct" : " dim");
       h += '<div class="' + cls + '"><span class="letter">' + "ABCD".charAt(idx) + "</span>"
         + '<span class="otext">' + esc(o) + "</span></div>";
     });
     h += "</div>";
-    h += '<div class="why"><span class="wl">ليه؟</span><div class="whytext">' + nl2br(q.w) + "</div></div>";
-    h += '<button class="btn soft" data-act="removewrong" data-id="' + q.i + '">شيلها من غلطاتي</button>';
+    h += '<div class="why"><span class="wl">Why</span><div class="whytext">' + nl2br(q.w) + "</div></div>";
+    h += '<button class="btn soft" data-act="removewrong" data-id="' + q.i + '">Remove from my mistakes</button>';
     h += "</div>";
     view.innerHTML = h;
   }
 
-  function screenCases() {
-    setBar("الحالات", D.cases.length + " حالة");
+  /* ---- cases: branch first, then one random case at a time, no titles ---- */
+  function branches() {
+    var seen = {}, out = [];
+    D.cases.forEach(function (c) {
+      var b = branchOf(c);
+      if (!seen[b]) { seen[b] = { id: b, name: BRANCH[b] || b, n: 0 }; out.push(seen[b]); }
+      seen[b].n++;
+    });
+    return out;
+  }
+
+  function screenBranches() {
+    setBar("Cases", "Pick a branch");
     setProgress(0, 0);
     var h = '<div class="rows" style="margin-top:8px">';
-    D.cases.forEach(function (c) {
-      var t = topicById[c.t] || { name: "" };
-      h += '<button class="row" data-act="opencase" data-id="' + c.i + '">'
-        + '<span class="rt"><span class="rname">' + esc(c.title) + "</span>"
-        + '<span class="rmeta">' + esc(c.sub || t.name) + " · " + c.asks.length + " أسئلة</span></span>"
+    branches().forEach(function (b) {
+      h += '<button class="row" data-act="opencase" data-branch="' + b.id + '">'
+        + '<span class="rt"><span class="rname">' + esc(b.name) + "</span>"
+        + '<span class="rmeta">' + b.n + " cases</span></span>"
         + '<span class="chev">&#8250;</span></button>';
     });
     h += "</div>";
     view.innerHTML = h;
   }
 
-  var caseShown = 0;
+  var caseShown = 0, lastCase = {};
+
+  function pickRandomCase(branch) {
+    var pool = D.cases.filter(function (c) { return branchOf(c) === branch; });
+    if (!pool.length) return null;
+    if (pool.length === 1) return pool[0];
+    var cand = pool;
+    for (var tries = 0; tries < 8; tries++) {
+      cand = pool.filter(function (c) { return c.i !== lastCase[branch]; });
+      if (cand.length) break;
+    }
+    return cand[Math.floor(Math.random() * cand.length)];
+  }
+
   function screenCase(route) {
-    var c = D.cases.filter(function (x) { return x.i === route.id; })[0];
-    var t = topicById[c.t] || { name: "" };
-    var parts = /^(Case [^-]+?)\s*-\s*(.*)$/.exec(c.title);
-    var head = parts ? parts[1] : c.title, rest = parts ? parts[2] : "";
-    setBar(head, t.name);
+    var c = route.caseId ? D.cases.filter(function (x) { return x.i === route.caseId; })[0] : pickRandomCase(route.branch);
+    if (!c) { view.innerHTML = '<div class="empty">No cases in this branch yet.</div>'; return; }
+    lastCase[route.branch] = c.i;
+    setBar("Cases", BRANCH[branchOf(c)] || "");
     setProgress(0, 0);
     caseShown = 0;
-    var h = '<div class="fade"><div class="qmeta"><span class="tag">' + esc(t.name) + "</span></div>";
-    if (rest) h += '<div class="caseh">' + esc(rest) + "</div>";
+    var h = '<div class="fade">';
     h += '<div class="card"><div class="stem">' + nl2br(c.stem) + "</div></div>";
-    h += '<div class="section-title">الأسئلة</div><div id="asks"></div></div>';
+    h += '<div id="asks"></div></div>';
     view.innerHTML = h;
     renderAsks(c);
   }
@@ -334,15 +342,18 @@
         h += '<div class="ansbox">' + nl2br(a.a) + "</div>";
         if (a.note) h += '<div class="note">' + nl2br(a.note) + "</div>";
       } else {
-        h += '<button class="reveal" data-act="reveal">اعرض الإجابة</button>';
+        h += '<button class="reveal" data-act="reveal">Show answer</button>';
       }
       h += "</div>";
+    }
+    if (caseShown >= c.asks.length) {
+      h += '<button class="btn" data-act="nextcase" data-branch="' + branchOf(c) + '">Next case</button>';
     }
     box.innerHTML = h;
   }
 
   /* ---------------- render ---------------- */
-  function render(scroll) {
+  function render() {
     var r = top();
     switch (r.n) {
       case "home": screenHome(); break;
@@ -351,7 +362,7 @@
       case "result": screenResult(r); break;
       case "wrong": screenWrong(); break;
       case "wrongItem": screenWrongItem(r); break;
-      case "cases": screenCases(); break;
+      case "branches": screenBranches(); break;
       case "case": screenCase(r); break;
       default: screenHome();
     }
@@ -364,9 +375,9 @@
     var act = el.getAttribute("data-act");
     if (act === "back") { back(); return; }
     if (act === "mcq") { go({ n: "mcq" }); return; }
-    if (act === "cases") { go({ n: "cases" }); return; }
+    if (act === "branches") { go({ n: "branches" }); return; }
     if (act === "wrong") { go({ n: "wrong" }); return; }
-    if (act === "home") { stack = [{ n: "home" }]; history.pushState({ d: 1 }, ""); render(true); window.scrollTo(0, 0); return; }
+    if (act === "home") { stack = [{ n: "home" }]; history.pushState({ d: 1 }, ""); render(); window.scrollTo(0, 0); return; }
     if (act === "start") {
       var tp = el.getAttribute("data-topic");
       var ids = D.mcq.filter(function (q) { return tp === "all" || q.t === tp; }).map(function (q) { return q.i; });
@@ -377,25 +388,27 @@
     if (act === "next") { nextQuestion(); return; }
     if (act === "redo") { startRun(wrongIds(), "wrong"); return; }
     if (act === "openwrong") { go({ n: "wrongItem", id: el.getAttribute("data-id") }); return; }
-    if (act === "removewrong") {
-      clearWrong(el.getAttribute("data-id"));
-      toast("اتشالت من غلطاتي");
-      back();
-      return;
-    }
+    if (act === "removewrong") { clearWrong(el.getAttribute("data-id")); toast("Removed from your mistakes"); back(); return; }
     if (act === "clearwrong") {
-      if (window.confirm("تمسح كل غلطاتي؟")) {
-        wrong = {}; writeJSON(LS_WRONG, wrong); render(true); toast("اتمسحت");
-      }
+      if (window.confirm("Clear all your mistakes?")) { wrong = {}; writeJSON(LS_WRONG, wrong); render(); toast("Cleared"); }
       return;
     }
-    if (act === "opencase") { go({ n: "case", id: el.getAttribute("data-id") }); return; }
-    if (act === "reveal") { caseShown++; renderAsks(D.cases.filter(function (x) { return x.i === top().id; })[0]); return; }
+    if (act === "opencase") { go({ n: "case", branch: el.getAttribute("data-branch") }); return; }
+    if (act === "nextcase") {
+      var br = el.getAttribute("data-branch");
+      stack.pop();
+      go({ n: "case", branch: br });
+      return;
+    }
+    if (act === "reveal") {
+      caseShown++;
+      renderAsks(D.cases.filter(function (x) { return x.i === lastCase[top().branch]; })[0]);
+      return;
+    }
   });
 
-  /* first paint + service worker */
   history.replaceState({ d: 1 }, "");
-  render(true);
+  render();
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").catch(function () {});
