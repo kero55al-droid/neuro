@@ -7,7 +7,7 @@
   D.mcq.forEach(function (q) { byId[q.i] = q; });
   D.topics.forEach(function (t) { topicById[t.id] = t; });
 
-  var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric" };
+  var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric", git: "GIT" };
   function topicBranch(t) { return t.b || "neuro"; }
   function branchOf(c) { return c.b || "neuro"; }
 
