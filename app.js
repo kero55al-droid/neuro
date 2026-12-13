@@ -43,6 +43,17 @@
   }
   function nl2br(s) { return esc(s).replace(/\n/g, "<br>"); }
 
+  /* display order for a question's options: a fresh shuffle every attempt */
+  function shuffledOrder(n) {
+    var a = [];
+    for (var i = 0; i < n; i++) a.push(i);
+    for (var j = n - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var t = a[j]; a[j] = a[k]; a[k] = t;
+    }
+    return a;
+  }
+
   /* ---------------- navigation ---------------- */
   var stack = [{ n: "home" }];
   function top() { return stack[stack.length - 1]; }
@@ -141,7 +152,14 @@
 
   function startRun(ids, mode) {
     if (!ids.length) { toast("Nothing here yet"); return; }
-    run = { ids: ids, i: 0, picked: null, right: 0, answers: [], mode: mode || "topic" };
+    var order = {}, correctAt = {};
+    ids.forEach(function (id) {
+      var q = byId[id];
+      var p = shuffledOrder(q.o.length);
+      order[id] = p;
+      correctAt[id] = p.indexOf(q.a);
+    });
+    run = { ids: ids, i: 0, picked: null, right: 0, answers: [], mode: mode || "topic", order: order, correctAt: correctAt };
     go({ n: "run" });
   }
 
@@ -156,22 +174,23 @@
       + (run.mode === "wrong" ? '<span class="tag soft">Reviewing mistakes</span>' : "")
       + (run.mode === "all" ? '<span class="tag soft">All</span>' : "") + "</div>";
     h += '<p class="qtext en">' + nl2br(q.q) + "</p>";
+    var order = run.order[q.i], correctAt = run.correctAt[q.i];
     h += '<div class="opts">';
-    q.o.forEach(function (o, idx) {
+    order.forEach(function (origIdx, pos) {
       var cls = "opt";
       if (run.picked !== null) {
-        if (idx === q.a) cls += " correct";
-        else if (idx === run.picked) cls += " wrong";
+        if (pos === correctAt) cls += " correct";
+        else if (pos === run.picked) cls += " wrong";
         else cls += " dim";
       }
-      h += '<button class="' + cls + '" data-act="pick" data-idx="' + idx + '"'
+      h += '<button class="' + cls + '" data-act="pick" data-idx="' + pos + '"'
         + (run.picked !== null ? " disabled" : "") + ">"
-        + '<span class="letter">' + "ABCD".charAt(idx) + "</span>"
-        + '<span class="otext">' + esc(o) + "</span></button>";
+        + '<span class="letter">' + "ABCD".charAt(pos) + "</span>"
+        + '<span class="otext">' + esc(q.o[origIdx]) + "</span></button>";
     });
     h += "</div>";
     if (run.picked !== null) {
-      var ok = run.picked === q.a;
+      var ok = run.picked === correctAt;
       h += '<div class="verdict ' + (ok ? "ok" : "bad") + '">'
         + (ok ? "&#10003; Correct" : "&#10007; Wrong") + "</div>";
       h += '<div class="why"><span class="wl">Why</span><div class="whytext">' + nl2br(q.w) + "</div></div>";
@@ -186,7 +205,7 @@
     if (run.picked !== null) return;
     var q = byId[run.ids[run.i]];
     run.picked = idx;
-    var ok = idx === q.a;
+    var ok = idx === run.correctAt[q.i];
     if (ok) {
       run.right++;
       if (run.mode === "wrong" && wrong[q.i]) { clearWrong(q.i); toast("Removed from your mistakes"); }
@@ -261,12 +280,14 @@
     var t = topicById[q.t] || { name: "" };
     setBar("My mistakes", t.name);
     setProgress(0, 0);
+    if (!route.order) route.order = shuffledOrder(q.o.length);
+    var order = route.order, correctAt = order.indexOf(q.a);
     var h = '<div class="fade"><div class="qmeta"><span class="tag">' + esc(t.name) + "</span></div>";
     h += '<p class="qtext en">' + nl2br(q.q) + '</p><div class="opts">';
-    q.o.forEach(function (o, idx) {
-      var cls = "opt" + (idx === q.a ? " correct" : " dim");
-      h += '<div class="' + cls + '"><span class="letter">' + "ABCD".charAt(idx) + "</span>"
-        + '<span class="otext">' + esc(o) + "</span></div>";
+    order.forEach(function (origIdx, pos) {
+      var cls = "opt" + (pos === correctAt ? " correct" : " dim");
+      h += '<div class="' + cls + '"><span class="letter">' + "ABCD".charAt(pos) + "</span>"
+        + '<span class="otext">' + esc(q.o[origIdx]) + "</span></div>";
     });
     h += "</div>";
     h += '<div class="why"><span class="wl">Why</span><div class="whytext">' + nl2br(q.w) + "</div></div>";
