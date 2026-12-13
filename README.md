@@ -1,9 +1,9 @@
-# باطنة — أسئلة النورو
+# Batna — Internal Medicine
 
-تطبيق مذاكرة النورو: أسئلة اختيار من متعدد وحالات، من ملفات المذاكرة.
+Revision app for internal medicine: multiple-choice questions and clinical cases, built from the lecture files.
 
-- **MCQ**: ٤ اختيارات، الإجابة الصح وليه، ونتيجة في الآخر.
-- **الحالات**: التشخيص، التحاليل، العلاج.
-- **غلطاتي**: كل سؤال تغلط فيه بيتحفظ وتراجعه.
+- **Multiple choice**: 4 options, the right answer and why, score at the end.
+- **Cases**: served one random case at a time, no titles - diagnosis, investigations, treatment.
+- **My mistakes**: every question you get wrong is kept so you can redo it.
 
-شغال أوفلاين بعد أول فتحة (PWA).
+Works offline after the first open (PWA).
