@@ -1,5 +1,5 @@
 /* باطنة — offline cache */
-var CACHE = "neuro-v3";
+var CACHE = "neuro-v4";
 var FILES = ["./", "index.html", "app.js", "data.js", "manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
