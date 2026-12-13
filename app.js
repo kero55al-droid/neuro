@@ -7,7 +7,8 @@
   D.mcq.forEach(function (q) { byId[q.i] = q; });
   D.topics.forEach(function (t) { topicById[t.id] = t; });
 
-  var BRANCH = { neuro: "Neuro" };
+  var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric" };
+  function topicBranch(t) { return t.b || "neuro"; }
   function branchOf(c) { return c.b || "neuro"; }
 
   var LS_WRONG = "neuro.wrong.v1";
@@ -129,15 +130,44 @@
     view.innerHTML = h;
   }
 
-  function screenMcqTopics() {
-    setBar("Multiple choice", "Pick a topic or take them all");
+  function mcqBranches() {
+    var seen = {}, out = [];
+    D.topics.forEach(function (t) {
+      var b = topicBranch(t);
+      if (!seen[b]) { seen[b] = { id: b, name: BRANCH[b] || b, n: 0 }; out.push(seen[b]); }
+      seen[b].n += D.mcq.filter(function (q) { return q.t === t.id; }).length;
+    });
+    return out;
+  }
+
+  function screenMcqBranches() {
+    setBar("Multiple choice", "Pick a branch");
     setProgress(0, 0);
-    var h = '<button class="tile" data-act="start" data-topic="all" style="margin-top:6px">'
+    var h = '<div class="rows" style="margin-top:8px">';
+    mcqBranches().forEach(function (b) {
+      h += '<button class="row" data-act="mcqbranch" data-branch="' + b.id + '">'
+        + '<span class="rt"><span class="rname">' + esc(b.name) + "</span>"
+        + '<span class="rmeta">' + b.n + " questions</span></span>"
+        + '<span class="chev">&#8250;</span></button>';
+    });
+    h += "</div>";
+    view.innerHTML = h;
+  }
+
+  function screenMcqTopics(route) {
+    var branch = route.branch || "neuro";
+    var topics = D.topics.filter(function (t) { return topicBranch(t) === branch; });
+    var total = D.mcq.filter(function (q) {
+      return topics.some(function (t) { return t.id === q.t; });
+    }).length;
+    setBar(BRANCH[branch] || "Multiple choice", "Pick a topic or take them all");
+    setProgress(0, 0);
+    var h = '<button class="tile" data-act="start" data-topic="all" data-branch="' + branch + '" style="margin-top:6px">'
       + '<span class="txt"><span class="t">All questions</span>'
-      + '<span class="d">' + D.mcq.length + " questions in order</span></span>"
+      + '<span class="d">' + total + " questions in order</span></span>"
       + '<span class="chev">&#8250;</span></button>';
     h += '<div class="section-title">By topic</div><div class="rows">';
-    D.topics.forEach(function (t) {
+    topics.forEach(function (t) {
       var n = D.mcq.filter(function (q) { return q.t === t.id; }).length;
       if (!n) return;
       h += '<button class="row" data-act="start" data-topic="' + t.id + '">'
@@ -378,7 +408,8 @@
     var r = top();
     switch (r.n) {
       case "home": screenHome(); break;
-      case "mcq": screenMcqTopics(); break;
+      case "mcqbranches": screenMcqBranches(); break;
+      case "mcq": screenMcqTopics(r); break;
       case "run": screenRun(); break;
       case "result": screenResult(r); break;
       case "wrong": screenWrong(); break;
@@ -395,13 +426,23 @@
     if (!el) return;
     var act = el.getAttribute("data-act");
     if (act === "back") { back(); return; }
-    if (act === "mcq") { go({ n: "mcq" }); return; }
+    if (act === "mcq") { go({ n: "mcqbranches" }); return; }
+    if (act === "mcqbranch") { go({ n: "mcq", branch: el.getAttribute("data-branch") }); return; }
     if (act === "branches") { go({ n: "branches" }); return; }
     if (act === "wrong") { go({ n: "wrong" }); return; }
     if (act === "home") { stack = [{ n: "home" }]; history.pushState({ d: 1 }, ""); render(); window.scrollTo(0, 0); return; }
     if (act === "start") {
       var tp = el.getAttribute("data-topic");
-      var ids = D.mcq.filter(function (q) { return tp === "all" || q.t === tp; }).map(function (q) { return q.i; });
+      var br = el.getAttribute("data-branch");
+      var allowed = null;
+      if (tp === "all" && br) {
+        var bt = D.topics.filter(function (t) { return topicBranch(t) === br; }).map(function (t) { return t.id; });
+        allowed = bt;
+      }
+      var ids = D.mcq.filter(function (q) {
+        if (tp !== "all") return q.t === tp;
+        return allowed ? allowed.indexOf(q.t) >= 0 : true;
+      }).map(function (q) { return q.i; });
       startRun(ids, tp === "all" ? "all" : "topic");
       return;
     }
