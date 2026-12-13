@@ -1,20 +1,20 @@
-/* باطنة — أسئلة النورو
+/* Batna — Internal Medicine : question bank
    Every question and answer comes from Kero's own neuro curriculum
    (All neuro.pdf, 8 lectures) and his case set (Neuro Cases.pdf, 9 cases).
    No clinical content was added from outside those two files. */
 window.NEURO = {
   topics: [
-    {id:"coma",    name:"Coma",                     ar:"الغيبوبة"},
-    {id:"stroke",  name:"Stroke",                   ar:"الجلطة المخية"},
-    {id:"ms",      name:"MS & demyelination",       ar:"التصلب المتعدد وإزالة الميالين"},
-    {id:"cord",    name:"Spinal cord",              ar:"الحبل الشوكي"},
-    {id:"epilepsy",name:"Epilepsy",                 ar:"الصرع"},
-    {id:"headache",name:"Headache & CSF",           ar:"الصداع والسائل النخاعي"},
-    {id:"movement",name:"Movement disorders",       ar:"اضطرابات الحركة"},
-    {id:"approach",name:"Approach & localization",  ar:"المنهج والتوطين"},
-    {id:"mg",      name:"Myasthenia & NMJ",         ar:"الوهن العضلي والوصلة"},
-    {id:"nerve",   name:"Peripheral nerve",         ar:"الأعصاب الطرفية"},
-    {id:"muscle",  name:"Muscle & motor neuron",    ar:"العضلات والخلايا القرنيه"}
+    {id:"coma",    name:"Coma"},
+    {id:"stroke",  name:"Stroke"},
+    {id:"ms",      name:"MS & demyelination"},
+    {id:"cord",    name:"Spinal cord"},
+    {id:"epilepsy",name:"Epilepsy"},
+    {id:"headache",name:"Headache & CSF"},
+    {id:"movement",name:"Movement disorders"},
+    {id:"approach",name:"Approach & localization"},
+    {id:"mg",      name:"Myasthenia & NMJ"},
+    {id:"nerve",   name:"Peripheral nerve"},
+    {id:"muscle",  name:"Muscle & motor neuron"}
   ],
   mcq: [
 
@@ -285,7 +285,7 @@ window.NEURO = {
       {q:"What are common complications?",a:"Hydrocephalus (20-30%) and vasospasm. The stroke lecture also lists brain edema, seizures, stress ulcers and hemorrhagic transformation among the complications of stroke."}
     ]},
     {i:"c9",t:"headache",title:"Case 8 - Fever, confusion and a seizure",sub:"34-year-old man, 48 hours of confusion",stem:"Male patient 34 years old was brought in by his wife due to progressive confusion, fever, and behavioral changes over the last 48 hours. She reports that he has become disoriented, forgetful, and had one episode of generalized seizure this morning. He also complained of headache and mild fever before the onset of confusion. No trauma, recent travel, or known contacts with infection. On examination he is confused and disoriented, temperature 38.5, GCS 10/15.\n\nCSF analysis: opening pressure slightly elevated; WBC 120/mm3 with lymphocytic predominance; protein increased; glucose normal.",asks:[
-      {q:"What is the professional diagnosis?",a:"Viral encephalitis.\n\nThe CSF is the giveaway: a lymphocytic pleocytosis of 120 cells with raised protein and a normal glucose, in a febrile patient with confusion, behavioral change and a seizure.",note:"خد بالك: ملف النورو اللي عندك مافيهوش محاضرة عن عدوى الجهاز العصبي. التشخيص هنا جاي من بيانات الحالة نفسها، والإجابات اللي بعدها مكتوب عليها إنها من برّه ملفاتك، راجعها مع دكتورك."},
+      {q:"What is the professional diagnosis?",a:"Viral encephalitis.\n\nThe CSF is the giveaway: a lymphocytic pleocytosis of 120 cells with raised protein and a normal glucose, in a febrile patient with confusion, behavioral change and a seizure.",note:"Heads up: your neuro file has no lecture on CNS infection. The diagnosis here follows from the case data itself, and the answers after it are marked as outside your files - check them with your doctor."},
       {q:"What is the most common organism?",a:"Not in your files. Standard teaching: herpes simplex virus type 1 is the most common cause of sporadic viral encephalitis in adults."},
       {q:"How to treat this patient?",a:"Not in your files. Standard practice: IV aciclovir started empirically, with seizure control and airway protection."},
       {q:"What is the most common brain lobe affected?",a:"Not in your files. Standard teaching: the temporal lobe."},
