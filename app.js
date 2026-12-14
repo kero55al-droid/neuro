@@ -13,7 +13,7 @@
   D.mcq.forEach(function (q) { byId[q.i] = q; });
   D.topics.forEach(function (t) { topicById[t.id] = t; });
 
-  var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric", git: "GIT", hep: "Hepatology" };
+  var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric", git: "GIT", hep: "Hepatology", card: "Cardiology", pulm: "Pulmonology", neph: "Nephrology", endo: "Endocrinology", imm: "Immunology", andro: "Andrology" };
   function topicBranch(t) { return t.b || "neuro"; }
   function branchOf(c) { return c.b || "neuro"; }
 
