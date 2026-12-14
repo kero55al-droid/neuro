@@ -9,9 +9,13 @@
     D.mcq = D.mcq.concat(E.mcq || []);
     D.cases = D.cases.concat(E.cases || []);
   }
+  var EXAM = (window.NEURO2 && window.NEURO2.exam) || [];
+  var EXAMTOPICS = (window.NEURO2 && window.NEURO2.examTopics) || [];
   var byId = {}, topicById = {};
   D.mcq.forEach(function (q) { byId[q.i] = q; });
   D.topics.forEach(function (t) { topicById[t.id] = t; });
+  EXAM.forEach(function (q) { byId[q.i] = q; });
+  EXAMTOPICS.forEach(function (t) { topicById[t.id] = t; });
 
   var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric", git: "GIT", hep: "Hepatology", card: "Cardiology", pulm: "Pulmonology", neph: "Nephrology", endo: "Endocrinology", imm: "Immunology", andro: "Andrology" };
   function topicBranch(t) { return t.b || "neuro"; }
@@ -126,6 +130,11 @@
       + '<span class="txt"><span class="t">Cases</span>'
       + '<span class="d">Diagnosis · investigations · treatment</span></span>'
       + '<span class="count' + (cc ? "" : " zero") + '">' + cc + "</span></button>";
+    var ec = EXAM.length;
+    h += '<button class="tile" data-act="exam">'
+      + '<span class="txt"><span class="t">Past exam questions</span>'
+      + '<span class="d">Real exam questions by specialty · answer and explanation</span></span>'
+      + '<span class="count' + (ec ? "" : " zero") + '">' + ec + "</span></button>";
     h += '<button class="tile' + (wc ? " warn" : "") + '" data-act="wrong">'
       + '<span class="txt"><span class="t">My mistakes</span>'
       + '<span class="d">Every question you get wrong is kept here</span></span>'
@@ -178,6 +187,25 @@
       var n = D.mcq.filter(function (q) { return q.t === t.id; }).length;
       if (!n) return;
       h += '<button class="row" data-act="start" data-topic="' + t.id + '">'
+        + '<span class="rt"><span class="rname">' + esc(t.name) + "</span></span>"
+        + '<span class="cnt">' + n + "</span></button>";
+    });
+    h += "</div>";
+    view.innerHTML = h;
+  }
+
+  function screenExam() {
+    setBar("Past exam questions", "Pick a specialty");
+    setProgress(0, 0);
+    var h = '<button class="tile" data-act="examstart" data-exam="all" style="margin-top:6px">'
+      + '<span class="txt"><span class="t">All questions</span>'
+      + '<span class="d">' + EXAM.length + " questions in order</span></span>"
+      + '<span class="chev">&#8250;</span></button>';
+    h += '<div class="section-title">By specialty</div><div class="rows">';
+    EXAMTOPICS.forEach(function (t) {
+      var n = EXAM.filter(function (q) { return q.t === t.id; }).length;
+      if (!n) return;
+      h += '<button class="row" data-act="examstart" data-exam="' + t.id + '">'
         + '<span class="rt"><span class="rname">' + esc(t.name) + "</span></span>"
         + '<span class="cnt">' + n + "</span></button>";
     });
@@ -419,6 +447,7 @@
       case "mcq": screenMcqTopics(r); break;
       case "run": screenRun(); break;
       case "result": screenResult(r); break;
+      case "exam": screenExam(); break;
       case "wrong": screenWrong(); break;
       case "wrongItem": screenWrongItem(r); break;
       case "branches": screenBranches(); break;
@@ -436,6 +465,13 @@
     if (act === "mcq") { go({ n: "mcqbranches" }); return; }
     if (act === "mcqbranch") { go({ n: "mcq", branch: el.getAttribute("data-branch") }); return; }
     if (act === "branches") { go({ n: "branches" }); return; }
+    if (act === "exam") { go({ n: "exam" }); return; }
+    if (act === "examstart") {
+      var ex = el.getAttribute("data-exam");
+      var exids = EXAM.filter(function (q) { return ex === "all" || q.t === ex; }).map(function (q) { return q.i; });
+      startRun(exids, ex === "all" ? "all" : "exam");
+      return;
+    }
     if (act === "wrong") { go({ n: "wrong" }); return; }
     if (act === "home") { stack = [{ n: "home" }]; history.pushState({ d: 1 }, ""); render(); window.scrollTo(0, 0); return; }
     if (act === "start") {
