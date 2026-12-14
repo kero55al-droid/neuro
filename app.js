@@ -15,6 +15,7 @@
     D.mcq = D.mcq.concat(E3.mcq || []);
     D.cases = D.cases.concat(E3.cases || []);
   }
+  if (window.ECGCASES) { D.cases = D.cases.concat(window.ECGCASES); }
   var EXAM = (window.NEURO2 && window.NEURO2.exam) || [];
   var EXAMTOPICS = (window.NEURO2 && window.NEURO2.examTopics) || [];
   var byId = {}, topicById = {};
@@ -191,6 +192,16 @@
       + '<span class="txt"><span class="t">All questions</span>'
       + '<span class="d">' + total + " questions in order</span></span>"
       + '<span class="chev">&#8250;</span></button>';
+    if (branch === "card") {
+      var ecgn = D.cases.filter(function (c) { return branchOf(c) === "card"; }).length;
+      if (ecgn) {
+        h += '<div class="section-title">ECG</div><div class="rows">';
+        h += '<button class="row" data-act="ecgstart" data-branch="card">'
+          + '<span class="rt"><span class="rname">ECG cases</span>'
+          + '<span class="rmeta">Read the strip, then answer</span></span>'
+          + '<span class="cnt">' + ecgn + "</span></button></div>";
+      }
+    }
     h += '<div class="section-title">By topic</div><div class="rows">';
     topics.forEach(function (t) {
       var n = D.mcq.filter(function (q) { return q.t === t.id; }).length;
@@ -455,6 +466,9 @@
     caseShown = 0;
     var h = '<div class="fade">';
     h += '<div class="card"><div class="stem">' + nl2br(c.stem) + "</div></div>";
+    if (c.img && window.ECGIMG && window.ECGIMG[c.img]) {
+      h += '<div class="card" style="padding:8px"><img class="ecgimg" src="' + window.ECGIMG[c.img] + '" alt="ECG trace"></div>';
+    }
     h += '<div id="asks"></div></div>';
     view.innerHTML = h;
     renderAsks(c);
@@ -545,6 +559,7 @@
       return;
     }
     if (act === "opencase") { go({ n: "case", branch: el.getAttribute("data-branch") }); return; }
+    if (act === "ecgstart") { go({ n: "case", branch: el.getAttribute("data-branch") }); return; }
     if (act === "newround") {
       var nr = el.getAttribute("data-branch");
       resetCaseRound(nr);
