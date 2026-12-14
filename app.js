@@ -36,6 +36,9 @@
   }
   function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
+  var LS_SEEN = "neuro.caseseen.v1";
+  var caseSeen = readJSON(LS_SEEN, {});
+
   var wrong = readJSON(LS_WRONG, {});
   function wrongIds() { return Object.keys(wrong).filter(function (k) { return byId[k]; }); }
   function markWrong(id) { if (!wrong[id]) { wrong[id] = { ts: Date.now() }; writeJSON(LS_WRONG, wrong); } }
@@ -394,21 +397,58 @@
 
   var caseShown = 0, lastCase = {};
 
-  function pickRandomCase(branch) {
-    var pool = D.cases.filter(function (c) { return branchOf(c) === branch; });
+  function casesIn(branch) {
+    return D.cases.filter(function (c) { return branchOf(c) === branch; });
+  }
+
+  function seenList(branch) {
+    var pool = casesIn(branch), ids = caseSeen[branch] || [];
+    // drop ids that no longer exist, so a shrinking set cannot block the round
+    return ids.filter(function (id) {
+      return pool.some(function (c) { return c.i === id; });
+    });
+  }
+
+  function markCaseSeen(branch, id) {
+    var ids = seenList(branch);
+    if (ids.indexOf(id) < 0) ids.push(id);
+    caseSeen[branch] = ids;
+    writeJSON(LS_SEEN, caseSeen);
+  }
+
+  function resetCaseRound(branch) {
+    caseSeen[branch] = [];
+    writeJSON(LS_SEEN, caseSeen);
+  }
+
+  // deal one case the user has not seen yet in this branch; {done:true} when the round is over
+  function pickNextCase(branch) {
+    var pool = casesIn(branch);
     if (!pool.length) return null;
-    if (pool.length === 1) return pool[0];
-    var cand = pool;
-    for (var tries = 0; tries < 8; tries++) {
-      cand = pool.filter(function (c) { return c.i !== lastCase[branch]; });
-      if (cand.length) break;
-    }
-    return cand[Math.floor(Math.random() * cand.length)];
+    var seen = seenList(branch);
+    var left = pool.filter(function (c) { return seen.indexOf(c.i) < 0; });
+    if (!left.length) return { done: true };
+    var c = left[Math.floor(Math.random() * left.length)];
+    markCaseSeen(branch, c.i);
+    return c;
   }
 
   function screenCase(route) {
-    var c = route.caseId ? D.cases.filter(function (x) { return x.i === route.caseId; })[0] : pickRandomCase(route.branch);
+    var branch = route.branch;
+    var c = route.caseId ? D.cases.filter(function (x) { return x.i === route.caseId; })[0] : pickNextCase(branch);
     if (!c) { view.innerHTML = '<div class="empty">No cases in this branch yet.</div>'; return; }
+    if (c.done) {
+      setBar("Cases", BRANCH[branch] || "");
+      setProgress(0, 0);
+      var done = '<div class="fade"><div class="card"><div class="stem">You have finished all the cases in '
+        + esc(BRANCH[branch] || "this branch") + ".</div>"
+        + '<div class="sub" style="margin-top:8px">' + casesIn(branch).length
+        + " cases done this round.</div></div>"
+        + '<button class="btn" data-act="newround" data-branch="' + branch + '">Start a new round</button>'
+        + '<button class="btn ghost" data-act="leavecases">Leave cases</button></div>';
+      view.innerHTML = done;
+      return;
+    }
     lastCase[route.branch] = c.i;
     setBar("Cases", BRANCH[branchOf(c)] || "");
     setProgress(0, 0);
@@ -505,6 +545,14 @@
       return;
     }
     if (act === "opencase") { go({ n: "case", branch: el.getAttribute("data-branch") }); return; }
+    if (act === "newround") {
+      var nr = el.getAttribute("data-branch");
+      resetCaseRound(nr);
+      stack.pop();
+      go({ n: "case", branch: nr });
+      return;
+    }
+    if (act === "leavecases") { stack = [{ n: "home" }]; history.pushState({ d: 1 }, ""); render(); window.scrollTo(0, 0); return; }
     if (act === "nextcase") {
       var br = el.getAttribute("data-branch");
       stack.pop();
