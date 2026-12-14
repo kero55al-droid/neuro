@@ -1,6 +1,6 @@
 /* باطنة — offline cache */
-var CACHE = "neuro-v13";
-var FILES = ["./", "index.html", "app.js", "data.js", "data2.js", "data3.js", "manifest.webmanifest"];
+var CACHE = "neuro-v14";
+var FILES = ["./", "index.html", "app.js", "data.js", "data2.js", "data3.js", "data4.js", "data5.js", "manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
