@@ -9,6 +9,12 @@
     D.mcq = D.mcq.concat(E.mcq || []);
     D.cases = D.cases.concat(E.cases || []);
   }
+  if (window.NEURO3) {
+    var E3 = window.NEURO3;
+    D.topics = D.topics.concat(E3.topics || []);
+    D.mcq = D.mcq.concat(E3.mcq || []);
+    D.cases = D.cases.concat(E3.cases || []);
+  }
   var EXAM = (window.NEURO2 && window.NEURO2.exam) || [];
   var EXAMTOPICS = (window.NEURO2 && window.NEURO2.examTopics) || [];
   var byId = {}, topicById = {};
