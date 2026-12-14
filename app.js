@@ -3,11 +3,17 @@
   "use strict";
 
   var D = window.NEURO || { topics: [], mcq: [], cases: [] };
+  if (window.NEURO2) {
+    var E = window.NEURO2;
+    D.topics = D.topics.concat(E.topics || []);
+    D.mcq = D.mcq.concat(E.mcq || []);
+    D.cases = D.cases.concat(E.cases || []);
+  }
   var byId = {}, topicById = {};
   D.mcq.forEach(function (q) { byId[q.i] = q; });
   D.topics.forEach(function (t) { topicById[t.id] = t; });
 
-  var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric", git: "GIT" };
+  var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric", git: "GIT", hep: "Hepatology" };
   function topicBranch(t) { return t.b || "neuro"; }
   function branchOf(c) { return c.b || "neuro"; }
 
@@ -145,6 +151,7 @@
     setProgress(0, 0);
     var h = '<div class="rows" style="margin-top:8px">';
     mcqBranches().forEach(function (b) {
+      if (!b.n) return;
       h += '<button class="row" data-act="mcqbranch" data-branch="' + b.id + '">'
         + '<span class="rt"><span class="rname">' + esc(b.name) + "</span>"
         + '<span class="rmeta">' + b.n + " questions</span></span>"
