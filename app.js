@@ -141,7 +141,7 @@
       + '<span class="count' + (wc ? "" : " zero") + '">' + wc + "</span></button>";
     h += "</div>";
     h += '<div class="muted" style="margin-top:28px;text-align:center;line-height:2">'
-      + "Sources: your own files for every branch, the neuro lectures and case file, the physical medicine topics and questions, the geriatric topics with the short essay and capsule, the GIT topic list with the GIT capsule and case file, and the hepatology capsule with its case file.<br>Works offline after the first open.</div>";
+      + "Sources: your own files for every branch, the neuro lectures and case file, the physical medicine topics and questions, the geriatric topics with the short essay and capsule, the GIT topic list with the GIT capsule and case file, the hepatology capsule with its case file, and your past-exam question files.<br>Works offline after the first open.</div>";
     view.innerHTML = h;
   }
 
