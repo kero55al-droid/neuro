@@ -15,6 +15,12 @@
     D.mcq = D.mcq.concat(E3.mcq || []);
     D.cases = D.cases.concat(E3.cases || []);
   }
+  if (window.NEURO4) {
+    var E4 = window.NEURO4;
+    D.topics = D.topics.concat(E4.topics || []);
+    D.mcq = D.mcq.concat(E4.mcq || []);
+    D.cases = D.cases.concat(E4.cases || []);
+  }
   if (window.ECGCASES) { D.cases = D.cases.concat(window.ECGCASES); }
   var EXAM = (window.NEURO2 && window.NEURO2.exam) || [];
   var EXAMTOPICS = (window.NEURO2 && window.NEURO2.examTopics) || [];
@@ -24,7 +30,7 @@
   EXAM.forEach(function (q) { byId[q.i] = q; });
   EXAMTOPICS.forEach(function (t) { topicById[t.id] = t; });
 
-  var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric", git: "GIT", hep: "Hepatology", card: "Cardiology", pulm: "Pulmonology", neph: "Nephrology", endo: "Endocrinology", imm: "Immunology", andro: "Andrology" };
+  var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric", git: "GIT", hep: "Hepatology", card: "Cardiology", pulm: "Pulmonology", neph: "Nephrology", endo: "Endocrinology", imm: "Immunology", andro: "Andrology", hema: "Hematology" };
   function topicBranch(t) { return t.b || "neuro"; }
   function branchOf(c) { return c.b || "neuro"; }
 
