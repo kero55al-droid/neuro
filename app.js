@@ -543,7 +543,7 @@
     view.innerHTML = h;
   }
 
-  var caseShown = 0, lastCase = {};
+  var lastCase = {};
 
   function casesIn(branch) {
     return D.cases.filter(function (c) { return branchOf(c) === branch; });
@@ -589,7 +589,7 @@
 
   // which case in the round he is looking at: no entry means the live case,
   // an id from the round's finished list means he has stepped back to it
-  var caseView = {}, caseReveal = {};
+  var caseView = {}, caseOpen = {}, caseReach = {};
 
   function viewIndex(branch) {
     var id = caseView[branch];
@@ -601,7 +601,8 @@
   function finishCase(branch, id) {
     if (id) {
       markCaseSeen(branch, id);
-      delete caseReveal[id];
+      delete caseOpen[id];
+      delete caseReach[id];
     }
     delete caseCurrent[branch];
     writeJSON(LS_CURRENT, caseCurrent);
@@ -673,7 +674,6 @@
       return;
     }
     lastCase[branch] = c.i;
-    caseShown = caseReveal[c.i] || 0;
     var roundTot = casesIn(branch).length;
     var roundPos = Math.min(seq.length + 1, roundTot);
     setBar("Case " + roundPos + " of " + roundTot, BRANCH[branchOf(c)] || "");
@@ -685,18 +685,18 @@
   function renderAsks(c) {
     var box = document.getElementById("asks");
     if (!box) return;
-    var h = "";
-    for (var k = 0; k <= Math.min(caseShown, c.asks.length - 1); k++) {
+    var h = "", op = caseOpen[c.i] || {}, reach = caseReach[c.i] || 0;
+    for (var k = 0; k <= Math.min(reach, c.asks.length - 1); k++) {
       var a = c.asks[k];
-      var open = k < caseShown;
       h += '<div class="card ask" style="padding:16px 18px"><div class="askhead">'
         + '<span class="num">' + (k + 1) + "</span>"
         + '<span class="askq en">' + nl2br(a.q) + "</span></div>";
-      if (open) {
-        h += '<div class="ansbox">' + nl2br(a.a) + "</div>";
+      if (op[k]) {
+        // tap the answer to put it away again
+        h += '<div class="ansbox tappable" data-act="hideans" data-k="' + k + '">' + nl2br(a.a) + "</div>";
         if (a.note) h += '<div class="note">' + nl2br(a.note) + "</div>";
       } else {
-        h += '<button class="reveal" data-act="reveal">Show answer</button>';
+        h += '<button class="reveal" data-act="reveal" data-k="' + k + '">Show answer</button>';
       }
       h += "</div>";
     }
@@ -824,10 +824,18 @@
       render(); window.scrollTo(0, 0);
       return;
     }
-    if (act === "reveal") {
-      caseShown++;
-      caseReveal[lastCase[top().branch]] = caseShown;
-      renderAsks(D.cases.filter(function (x) { return x.i === lastCase[top().branch]; })[0]);
+    if (act === "reveal" || act === "hideans") {
+      var cid = lastCase[top().branch];
+      var cc = D.cases.filter(function (x) { return x.i === cid; })[0];
+      if (!cc) return;
+      var kk = parseInt(el.getAttribute("data-k"), 10) || 0;
+      if (act === "reveal") {
+        (caseOpen[cid] || (caseOpen[cid] = {}))[kk] = true;
+        caseReach[cid] = Math.max(caseReach[cid] || 0, kk + 1);
+      } else if (caseOpen[cid]) {
+        delete caseOpen[cid][kk];
+      }
+      renderAsks(cc);
       return;
     }
   });
