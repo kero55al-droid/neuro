@@ -430,7 +430,7 @@
   /* ---- short essay questions: one at a time, no repeats ---- */
   var LS_ESSAY = "neuro.essayseen.v1";
   var essaySeen = readJSON(LS_ESSAY, {});
-  var essayShown = false, lastEssay = {};
+  var essayOpen = {}, lastEssay = {};
 
   function essayGroups() {
     var seen = {}, out = [];
@@ -503,18 +503,19 @@
     var box = document.getElementById("eans");
     if (!box || !e) return;
     var h = "";
-    if (!essayShown) {
+    if (!essayOpen[e.i]) {
       h = '<button class="reveal" data-act="essayreveal">Show model answer</button>';
     } else {
-      h = '<div class="card"><div class="muted" style="margin-bottom:8px">Model answer</div><div class="rows">';
+      // tap the model answer to put it away again
+      h = '<div class="card" data-act="essayhide" style="cursor:pointer"><div class="muted" style="margin-bottom:8px">Model answer</div><div class="rows">';
       e.pts.forEach(function (p, k) {
         h += '<div class="row" style="cursor:default;align-items:flex-start">'
           + '<span class="num" style="margin-right:10px">' + (k + 1) + "</span>"
           + '<span class="rt"><span class="rname" style="font-weight:400;white-space:normal;line-height:1.5">' + esc(p) + "</span></span></div>";
       });
       h += "</div></div>";
-      h += '<button class="btn" data-act="essaynext" data-group="' + group + '">Next essay question</button>';
     }
+    h += '<button class="btn" data-act="essaynext" data-group="' + group + '">Next essay question</button>';
     box.innerHTML = h;
   }
 
@@ -773,14 +774,24 @@
       return;
     }
     if (act === "essay") { go({ n: "essayGroups" }); return; }
-    if (act === "essaygroup") { essayShown = false; go({ n: "essay", group: el.getAttribute("data-group") }); return; }
-    if (act === "essayreveal") { essayShown = true; renderEssayAnswer(lastEssay[top().group], top().group); return; }
-    if (act === "essaynext") { essayShown = false; stack.pop(); go({ n: "essay", group: el.getAttribute("data-group") }); return; }
+    if (act === "essaygroup") { go({ n: "essay", group: el.getAttribute("data-group") }); return; }
+    if (act === "essayreveal") {
+      var le = lastEssay[top().group];
+      if (le) essayOpen[le.i] = true;
+      renderEssayAnswer(le, top().group);
+      return;
+    }
+    if (act === "essayhide") {
+      var le2 = lastEssay[top().group];
+      if (le2) delete essayOpen[le2.i];
+      renderEssayAnswer(le2, top().group);
+      return;
+    }
+    if (act === "essaynext") { stack.pop(); go({ n: "essay", group: el.getAttribute("data-group") }); return; }
     if (act === "essaynewround") {
       var eg = el.getAttribute("data-group");
       essaySeen[eg] = [];
       writeJSON(LS_ESSAY, essaySeen);
-      essayShown = false;
       stack.pop();
       go({ n: "essay", group: eg });
       return;
