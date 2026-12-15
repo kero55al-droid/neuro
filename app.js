@@ -22,6 +22,7 @@
     D.cases = D.cases.concat(E4.cases || []);
   }
   if (window.ECGCASES) { D.cases = D.cases.concat(window.ECGCASES); }
+  var ESSAYS = window.ESSAYS || [];
   var EXAM = (window.NEURO2 && window.NEURO2.exam) || [];
   var EXAMTOPICS = (window.NEURO2 && window.NEURO2.examTopics) || [];
   var byId = {}, topicById = {};
@@ -151,6 +152,11 @@
       + '<span class="txt"><span class="t">Past exam questions</span>'
       + '<span class="d">Real exam questions by specialty · answer and explanation</span></span>'
       + '<span class="count' + (ec ? "" : " zero") + '">' + ec + "</span></button>";
+    var escn = ESSAYS.length;
+    h += '<button class="tile" data-act="essay">'
+      + '<span class="txt"><span class="t">Short essay questions</span>'
+      + '<span class="d">Question, then the model answer as numbered points</span></span>'
+      + '<span class="count' + (escn ? "" : " zero") + '">' + escn + "</span></button>";
     h += '<button class="tile' + (wc ? " warn" : "") + '" data-act="wrong">'
       + '<span class="txt"><span class="t">My mistakes</span>'
       + '<span class="d">Every question you get wrong is kept here</span></span>'
@@ -419,6 +425,97 @@
     view.innerHTML = h;
   }
 
+  /* ---- short essay questions: one at a time, no repeats ---- */
+  var LS_ESSAY = "neuro.essayseen.v1";
+  var essaySeen = readJSON(LS_ESSAY, {});
+  var essayShown = false, lastEssay = {};
+
+  function essayGroups() {
+    var seen = {}, out = [];
+    ESSAYS.forEach(function (e) {
+      if (!seen[e.b]) { seen[e.b] = { id: e.b, name: BRANCH[e.b] || e.b, n: 0 }; out.push(seen[e.b]); }
+      seen[e.b].n++;
+    });
+    return out;
+  }
+  function essaysIn(group) {
+    return ESSAYS.filter(function (e) { return group === "all" || e.b === group; });
+  }
+  function essaySeenList(group) {
+    var pool = essaysIn(group), ids = essaySeen[group] || [];
+    return ids.filter(function (id) { return pool.some(function (e) { return e.i === id; }); });
+  }
+  function markEssaySeen(group, id) {
+    var ids = essaySeenList(group);
+    if (ids.indexOf(id) < 0) ids.push(id);
+    essaySeen[group] = ids;
+    writeJSON(LS_ESSAY, essaySeen);
+  }
+  function pickNextEssay(group) {
+    var pool = essaysIn(group);
+    if (!pool.length) return null;
+    var seen = essaySeenList(group);
+    var left = pool.filter(function (e) { return seen.indexOf(e.i) < 0; });
+    if (!left.length) return { done: true };
+    var e = left[Math.floor(Math.random() * left.length)];
+    markEssaySeen(group, e.i);
+    return e;
+  }
+  function screenEssayGroups() {
+    setBar("Short essay questions", "Pick a specialty");
+    setProgress(0, 0);
+    var h = '<button class="tile" data-act="essaygroup" data-group="all" style="margin-top:6px">'
+      + '<span class="txt"><span class="t">All questions</span>'
+      + '<span class="d">' + ESSAYS.length + " essays in random order</span></span>"
+      + '<span class="chev">&#8250;</span></button>';
+    h += '<div class="section-title">By specialty</div><div class="rows">';
+    essayGroups().forEach(function (g) {
+      h += '<button class="row" data-act="essaygroup" data-group="' + g.id + '">'
+        + '<span class="rt"><span class="rname">' + esc(g.name) + "</span></span>"
+        + '<span class="cnt">' + g.n + "</span></button>";
+    });
+    h += "</div>";
+    view.innerHTML = h;
+  }
+  function screenEssay(route) {
+    var group = route.group || "all";
+    var e = pickNextEssay(group);
+    setBar("Short essay questions", group === "all" ? "All specialties" : (BRANCH[group] || ""));
+    setProgress(0, 0);
+    if (!e) { view.innerHTML = '<div class="empty">No essay questions here yet.</div>'; return; }
+    if (e.done) {
+      var nm = group === "all" ? "all the essay questions" : ("every essay question in " + (BRANCH[group] || "this specialty"));
+      view.innerHTML = '<div class="fade"><div class="card"><div class="stem">You have finished ' + esc(nm) + ".</div>"
+        + '<div class="sub" style="margin-top:8px">' + essaysIn(group).length + " essay questions done this round.</div></div>"
+        + '<button class="btn" data-act="essaynewround" data-group="' + group + '">Start a new round</button>'
+        + '<button class="btn ghost" data-act="essayleave">Leave</button></div>';
+      return;
+    }
+    lastEssay[group] = e;
+    var h = '<div class="fade"><div class="card"><div class="qtext en">' + nl2br(e.q) + "</div></div>";
+    h += '<div id="eans"></div></div>';
+    view.innerHTML = h;
+    renderEssayAnswer(e, group);
+  }
+  function renderEssayAnswer(e, group) {
+    var box = document.getElementById("eans");
+    if (!box || !e) return;
+    var h = "";
+    if (!essayShown) {
+      h = '<button class="reveal" data-act="essayreveal">Show model answer</button>';
+    } else {
+      h = '<div class="card"><div class="muted" style="margin-bottom:8px">Model answer</div><div class="rows">';
+      e.pts.forEach(function (p, k) {
+        h += '<div class="row" style="cursor:default;align-items:flex-start">'
+          + '<span class="num" style="margin-right:10px">' + (k + 1) + "</span>"
+          + '<span class="rt"><span class="rname" style="font-weight:400;white-space:normal;line-height:1.5">' + esc(p) + "</span></span></div>";
+      });
+      h += "</div></div>";
+      h += '<button class="btn" data-act="essaynext" data-group="' + group + '">Next essay question</button>';
+    }
+    box.innerHTML = h;
+  }
+
   /* ---- cases: branch first, then one random case at a time, no titles ---- */
   function branches() {
     var seen = {}, out = [];
@@ -548,6 +645,8 @@
       case "exam": screenExam(); break;
       case "wrong": screenWrong(); break;
       case "wrongItem": screenWrongItem(r); break;
+      case "essayGroups": screenEssayGroups(); break;
+      case "essay": screenEssay(r); break;
       case "branches": screenBranches(); break;
       case "case": screenCase(r); break;
       default: screenHome();
@@ -601,6 +700,20 @@
       if (window.confirm("Clear all your mistakes?")) { wrong = {}; writeJSON(LS_WRONG, wrong); render(); toast("Cleared"); }
       return;
     }
+    if (act === "essay") { go({ n: "essayGroups" }); return; }
+    if (act === "essaygroup") { essayShown = false; go({ n: "essay", group: el.getAttribute("data-group") }); return; }
+    if (act === "essayreveal") { essayShown = true; renderEssayAnswer(lastEssay[top().group], top().group); return; }
+    if (act === "essaynext") { essayShown = false; stack.pop(); go({ n: "essay", group: el.getAttribute("data-group") }); return; }
+    if (act === "essaynewround") {
+      var eg = el.getAttribute("data-group");
+      essaySeen[eg] = [];
+      writeJSON(LS_ESSAY, essaySeen);
+      essayShown = false;
+      stack.pop();
+      go({ n: "essay", group: eg });
+      return;
+    }
+    if (act === "essayleave") { stack = [{ n: "home" }]; history.pushState({ d: 1 }, ""); render(); window.scrollTo(0, 0); return; }
     if (act === "opencase") { go({ n: "case", branch: el.getAttribute("data-branch") }); return; }
     if (act === "ecgstart") { go({ n: "case", branch: el.getAttribute("data-branch") }); return; }
     if (act === "newround") {
