@@ -596,7 +596,8 @@
       return;
     }
     lastCase[route.branch] = c.i;
-    setBar("Cases", BRANCH[branchOf(c)] || "");
+    var roundPos = seenList(branch).length, roundTot = casesIn(branch).length;
+    setBar("Case " + roundPos + " of " + roundTot, BRANCH[branchOf(c)] || "");
     setProgress(0, 0);
     caseShown = 0;
     var h = '<div class="fade">';
