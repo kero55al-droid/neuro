@@ -590,7 +590,7 @@
 
   // which case in the round he is looking at: no entry means the live case,
   // an id from the round's finished list means he has stepped back to it
-  var caseView = {}, caseOpen = {};
+  var caseView = {}, caseOpen = {}, caseOnScreen = {};
 
   function viewIndex(branch) {
     var id = caseView[branch];
@@ -642,14 +642,14 @@
     }
     h += caseCard(c);
     h += '<div class="sub" style="margin:2px 0 12px">Already done this round. Nothing here counts again.</div>';
-    c.asks.forEach(function (a, k) {
-      h += '<div class="card ask" style="padding:16px 18px"><div class="askhead">'
-        + '<span class="num">' + (k + 1) + "</span>"
-        + '<span class="askq en">' + nl2br(a.q) + "</span></div>"
-        + '<div class="ansbox">' + nl2br(a.a) + "</div>";
-      if (a.note) h += '<div class="note">' + nl2br(a.note) + "</div>";
-      h += "</div>";
-    });
+    // its answers start open, and tapping one puts it away like anywhere else
+    if (!caseOpen[id]) {
+      var m = {};
+      for (var q = 0; q < c.asks.length; q++) m[q] = true;
+      caseOpen[id] = m;
+    }
+    caseOnScreen[branch] = id;
+    h += asksHtml(c);
     h += caseArrows(branch, vi > 0, true) + "</div>";
     view.innerHTML = h;
   }
@@ -674,6 +674,7 @@
       return;
     }
     lastCase[branch] = c.i;
+    caseOnScreen[branch] = c.i;
     var roundTot = casesIn(branch).length;
     var roundPos = Math.min(seq.length + 1, roundTot);
     setBar("Case " + roundPos + " of " + roundTot, BRANCH[branchOf(c)] || "");
@@ -682,11 +683,9 @@
     renderAsks(c);
   }
 
-  function renderAsks(c) {
-    var box = document.getElementById("asks");
-    if (!box) return;
-    // every question of the case is on screen from the start
-    var h = "", op = caseOpen[c.i] || {};
+  // every question of the case is on screen from the start, each with its own toggle
+  function asksHtml(c) {
+    var op = caseOpen[c.i] || {}, h = "";
     for (var k = 0; k < c.asks.length; k++) {
       var a = c.asks[k];
       h += '<div class="card ask" style="padding:16px 18px"><div class="askhead">'
@@ -701,9 +700,14 @@
       }
       h += "</div>";
     }
+    return h;
+  }
+
+  function renderAsks(c) {
+    var box = document.getElementById("asks");
+    if (!box) return;
     var cb = branchOf(c);
-    h += caseArrows(cb, seenList(cb).length > 0, true);
-    box.innerHTML = h;
+    box.innerHTML = asksHtml(c) + caseArrows(cb, seenList(cb).length > 0, true);
   }
 
   /* ---------------- render ---------------- */
@@ -836,7 +840,7 @@
       return;
     }
     if (act === "reveal" || act === "hideans") {
-      var cid = lastCase[top().branch];
+      var tbr = top().branch, cid = caseOnScreen[tbr];
       var cc = D.cases.filter(function (x) { return x.i === cid; })[0];
       if (!cc) return;
       var kk = parseInt(el.getAttribute("data-k"), 10) || 0;
@@ -845,7 +849,8 @@
       } else if (caseOpen[cid]) {
         delete caseOpen[cid][kk];
       }
-      renderAsks(cc);
+      if (viewIndex(tbr) >= 0) render();
+      else renderAsks(cc);
       return;
     }
   });
