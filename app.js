@@ -316,15 +316,36 @@
     } else {
       var total = run.ids.length, right = run.right;
       writeJSON(LS_LAST, { right: right, total: total, ts: Date.now() });
-      go({ n: "result", right: right, total: total, wrongIds: run.answers.filter(function (a) { return !a.ok; }).map(function (a) { return a.id; }) });
+      var firstId = run.ids[0];
+      go({ n: "result", right: right, total: total, mode: run.mode,
+        topic: run.mode === "topic" ? byId[firstId].t : null,
+        wrongIds: run.answers.filter(function (a) { return !a.ok; }).map(function (a) { return a.id; }) });
     }
+  }
+
+  function branchTopicIds(branch) {
+    return D.topics.filter(function (t) { return topicBranch(t) === branch; })
+      .map(function (t) { return t.id; })
+      .filter(function (id) { return D.mcq.some(function (q) { return q.t === id; }); });
   }
 
   function screenResult(route) {
     setBar("Score");
     setProgress(1, 1);
     var pct = route.total ? Math.round((route.right / route.total) * 100) : 0;
-    var h = '<div class="score fade"><div class="big">' + route.right + " / " + route.total + "</div>"
+    var topicRun = route.mode === "topic" && route.topic && topicById[route.topic];
+    var h = "";
+    var nextTopicId = null, wrapToFirst = false, branchName = "";
+    if (topicRun) {
+      var br = topicBranch(topicById[route.topic]);
+      branchName = BRANCH[br] || "";
+      var order = branchTopicIds(br), at = order.indexOf(route.topic);
+      if (at >= 0 && at + 1 < order.length) nextTopicId = order[at + 1];
+      else if (at >= 0 && order.length > 1) { nextTopicId = order[0]; wrapToFirst = true; }
+      h += '<div class="card fade"><div class="stem">You have finished ' + esc(topicById[route.topic].name) + ".</div>"
+        + '<div class="sub" style="margin-top:6px">' + route.total + " questions · score " + route.right + " / " + route.total + " (" + pct + "%)</div></div>";
+    }
+    h += '<div class="score fade"><div class="big">' + route.right + " / " + route.total + "</div>"
       + '<div class="lbl">' + pct + "% correct</div></div>";
     if (route.wrongIds.length) {
       h += '<div class="card"><div class="muted" style="margin-bottom:8px">These went into My mistakes:</div><div class="rows">';
@@ -339,7 +360,18 @@
     } else {
       h += '<div class="card"><div style="text-align:center;padding:6px 0">All correct.</div></div>';
     }
-    h += '<button class="btn" data-act="home">Back to home</button>';
+    if (topicRun) {
+      if (nextTopicId && !wrapToFirst) {
+        h += '<button class="btn" data-act="nexttopic" data-topic="' + nextTopicId + '">Next topic: '
+          + esc(topicById[nextTopicId].name) + "</button>";
+      } else if (nextTopicId && wrapToFirst) {
+        h += '<div class="card"><div class="muted">That was the last topic in ' + esc(branchName)
+          + ". You have been through every topic in this branch.</div></div>"
+          + '<button class="btn" data-act="nexttopic" data-topic="' + nextTopicId + '">Start again from '
+          + esc(topicById[nextTopicId].name) + "</button>";
+      }
+    }
+    h += '<button class="btn' + (topicRun ? " ghost" : "") + '" data-act="home">Back to home</button>';
     view.innerHTML = h;
   }
 
@@ -558,6 +590,11 @@
     if (act === "pick") { pickAnswer(parseInt(el.getAttribute("data-idx"), 10)); return; }
     if (act === "next") { nextQuestion(); return; }
     if (act === "redo") { startRun(wrongIds(), "wrong"); return; }
+    if (act === "nexttopic") {
+      var nt = el.getAttribute("data-topic");
+      startRun(D.mcq.filter(function (q) { return q.t === nt; }).map(function (q) { return q.i; }), "topic");
+      return;
+    }
     if (act === "openwrong") { go({ n: "wrongItem", id: el.getAttribute("data-id") }); return; }
     if (act === "removewrong") { clearWrong(el.getAttribute("data-id")); toast("Removed from your mistakes"); back(); return; }
     if (act === "clearwrong") {
