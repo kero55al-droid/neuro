@@ -46,8 +46,10 @@
 
   var LS_SEEN = "neuro.caseseen.v1";
   var LS_CURRENT = "neuro.casecurrent.v1";
+  var LS_PREV = "neuro.caseprev.v1";
   var caseSeen = readJSON(LS_SEEN, {});
   var caseCurrent = readJSON(LS_CURRENT, {});
+  var casePrev = readJSON(LS_PREV, {});
 
   var wrong = readJSON(LS_WRONG, {});
   function wrongIds() { return Object.keys(wrong).filter(function (k) { return byId[k]; }); }
@@ -587,14 +589,57 @@
     return c;
   }
 
+  // the case he just finished in this branch, kept only so he can open it again
+  function prevCaseId(branch) {
+    var id = casePrev[branch];
+    if (!id) return null;
+    return casesIn(branch).some(function (c) { return c.i === id; }) ? id : null;
+  }
+
   // only called when he actually finishes a case, which is what advances the round
   function finishCase(branch, id) {
-    if (id) markCaseSeen(branch, id);
+    if (id) {
+      markCaseSeen(branch, id);
+      casePrev[branch] = id;
+      writeJSON(LS_PREV, casePrev);
+    }
     delete caseCurrent[branch];
     writeJSON(LS_CURRENT, caseCurrent);
   }
 
+  // the case he just finished, shown with every answer open and nothing counted
+  function screenCaseReview(route) {
+    var branch = route.branch;
+    var rTot = casesIn(branch).length;
+    var rPos = Math.min(seenList(branch).length, rTot) || 1;
+    setBar("Case " + rPos + " of " + rTot, (BRANCH[branch] || "") + " · previous case");
+    setProgress(0, 0);
+    var c = D.cases.filter(function (x) { return x.i === route.caseId; })[0];
+    var h = '<div class="fade">';
+    if (!c) {
+      view.innerHTML = h + '<div class="card"><div class="stem">That case is not in this branch any more.</div></div>'
+        + '<button class="btn" data-act="backtocurrent">Back to my case</button></div>';
+      return;
+    }
+    h += '<div class="card"><div class="stem">' + nl2br(c.stem) + "</div></div>";
+    if (c.img && window.ECGIMG && window.ECGIMG[c.img]) {
+      h += '<div class="card" style="padding:8px"><img class="ecgimg" src="' + window.ECGIMG[c.img] + '" alt="ECG trace"></div>';
+    }
+    h += '<div class="sub" style="margin:2px 0 12px">The case you just finished. Nothing here counts again.</div>';
+    c.asks.forEach(function (a, k) {
+      h += '<div class="card ask" style="padding:16px 18px"><div class="askhead">'
+        + '<span class="num">' + (k + 1) + "</span>"
+        + '<span class="askq en">' + nl2br(a.q) + "</span></div>"
+        + '<div class="ansbox">' + nl2br(a.a) + "</div>";
+      if (a.note) h += '<div class="note">' + nl2br(a.note) + "</div>";
+      h += "</div>";
+    });
+    h += '<button class="btn" data-act="backtocurrent">Back to my case</button></div>';
+    view.innerHTML = h;
+  }
+
   function screenCase(route) {
+    if (route.review) { screenCaseReview(route); return; }
     var branch = route.branch;
     var c = route.caseId ? D.cases.filter(function (x) { return x.i === route.caseId; })[0] : pickNextCase(branch);
     if (!c) { view.innerHTML = '<div class="empty">No cases in this branch yet.</div>'; return; }
@@ -605,17 +650,18 @@
         + esc(BRANCH[branch] || "this branch") + ".</div>"
         + '<div class="sub" style="margin-top:8px">' + casesIn(branch).length
         + " cases done this round.</div></div>"
+        + (prevCaseId(branch) ? '<button class="btn ghost" data-act="prevcase" data-branch="' + branch + '">Previous case</button>' : "")
         + '<button class="btn" data-act="newround" data-branch="' + branch + '">Start a new round</button>'
         + '<button class="btn ghost" data-act="leavecases">Leave cases</button></div>';
       view.innerHTML = done;
       return;
     }
-    lastCase[route.branch] = c.i;
+    if (lastCase[branch] !== c.i) caseShown = 0;
+    lastCase[branch] = c.i;
     var roundTot = casesIn(branch).length;
     var roundPos = Math.min(seenList(branch).length + 1, roundTot);
     setBar("Case " + roundPos + " of " + roundTot, BRANCH[branchOf(c)] || "");
     setProgress(0, 0);
-    caseShown = 0;
     var h = '<div class="fade">';
     h += '<div class="card"><div class="stem">' + nl2br(c.stem) + "</div></div>";
     if (c.img && window.ECGIMG && window.ECGIMG[c.img]) {
@@ -644,9 +690,13 @@
       }
       h += "</div>";
     }
-    if (caseShown >= c.asks.length) {
-      h += '<button class="btn" data-act="nextcase" data-branch="' + branchOf(c) + '">Next case</button>';
+    // both directions, at any point on the case; Next case counts the one he is leaving as done
+    var cb = branchOf(c), pid = prevCaseId(cb);
+    if (pid && pid !== c.i) {
+      h += '<button class="btn ghost" data-act="prevcase" data-branch="' + cb + '">Previous case</button>';
     }
+    h += '<button class="' + (caseShown >= c.asks.length ? "btn" : "btn ghost")
+      + '" data-act="nextcase" data-branch="' + cb + '">Next case</button>';
     box.innerHTML = h;
   }
 
@@ -738,11 +788,20 @@
       resetCaseRound(nr);
       delete caseCurrent[nr];
       writeJSON(LS_CURRENT, caseCurrent);
+      delete casePrev[nr];
+      writeJSON(LS_PREV, casePrev);
       stack.pop();
       go({ n: "case", branch: nr });
       return;
     }
     if (act === "leavecases") { stack = [{ n: "home" }]; history.pushState({ d: 1 }, ""); render(); window.scrollTo(0, 0); return; }
+    if (act === "prevcase") {
+      var pbr = el.getAttribute("data-branch"), pid2 = prevCaseId(pbr);
+      if (!pid2) return;
+      go({ n: "case", branch: pbr, caseId: pid2, review: true });
+      return;
+    }
+    if (act === "backtocurrent") { back(); return; }
     if (act === "nextcase") {
       var br = el.getAttribute("data-branch");
       finishCase(br, lastCase[br]);
