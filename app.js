@@ -590,7 +590,7 @@
 
   // which case in the round he is looking at: no entry means the live case,
   // an id from the round's finished list means he has stepped back to it
-  var caseView = {}, caseOpen = {}, caseReach = {};
+  var caseView = {}, caseOpen = {};
 
   function viewIndex(branch) {
     var id = caseView[branch];
@@ -603,7 +603,6 @@
     if (id) {
       markCaseSeen(branch, id);
       delete caseOpen[id];
-      delete caseReach[id];
     }
     delete caseCurrent[branch];
     writeJSON(LS_CURRENT, caseCurrent);
@@ -686,8 +685,9 @@
   function renderAsks(c) {
     var box = document.getElementById("asks");
     if (!box) return;
-    var h = "", op = caseOpen[c.i] || {}, reach = caseReach[c.i] || 0;
-    for (var k = 0; k <= Math.min(reach, c.asks.length - 1); k++) {
+    // every question of the case is on screen from the start
+    var h = "", op = caseOpen[c.i] || {};
+    for (var k = 0; k < c.asks.length; k++) {
       var a = c.asks[k];
       h += '<div class="card ask" style="padding:16px 18px"><div class="askhead">'
         + '<span class="num">' + (k + 1) + "</span>"
@@ -842,7 +842,6 @@
       var kk = parseInt(el.getAttribute("data-k"), 10) || 0;
       if (act === "reveal") {
         (caseOpen[cid] || (caseOpen[cid] = {}))[kk] = true;
-        caseReach[cid] = Math.max(caseReach[cid] || 0, kk + 1);
       } else if (caseOpen[cid]) {
         delete caseOpen[cid][kk];
       }
