@@ -1,5 +1,5 @@
 /* باطنة — offline cache */
-var CACHE = "neuro-v20";
+var CACHE = "neuro-v21";
 var FILES = ["./", "index.html", "app.js", "data.js", "data2.js", "data3.js", "data4.js", "data5.js", "data6.js", "data7.js", "data8.js", "manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
