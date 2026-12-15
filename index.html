@@ -94,6 +94,14 @@ button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;backgrou
 .btn[disabled]{opacity:.45}
 .btn-row{display:flex;gap:10px;margin-top:14px}
 .btn-row .btn{margin-top:0}
+.casearrows{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.arw{
+  width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+  color:var(--ink);font-size:30px;line-height:1
+}
+.arw:active{background:var(--tint)}
+.arw.gap{visibility:hidden}
 .muted{color:var(--muted);font-size:14px}
 .empty{color:var(--muted);text-align:center;padding:26px 10px;font-size:15px;line-height:1.9}
 
