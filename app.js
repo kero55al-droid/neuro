@@ -73,6 +73,20 @@
   }
   function nl2br(s) { return esc(s).replace(/\n/g, "<br>"); }
 
+  /* a "Hook: ..." line is shown as its own highlighted line, never as a numbered point */
+  function splitHook(t) {
+    t = String(t == null ? "" : t);
+    if (/^Hook:/.test(t)) {
+      var i = t.indexOf("\n");
+      if (i < 0) return { hook: t.slice(5).trim(), rest: "" };
+      return { hook: t.slice(5, i).trim(), rest: t.slice(i + 1) };
+    }
+    return { hook: "", rest: t };
+  }
+  function hookLine(h) {
+    return h ? '<div class="hookline"><span class="hk">Hook</span>' + esc(h) + "</div>" : "";
+  }
+
   /* display order for a question's options: a fresh shuffle every attempt */
   function shuffledOrder(n) {
     var a = [];
@@ -508,7 +522,14 @@
     } else {
       // tap the model answer to put it away again
       h = '<div class="card" data-act="essayhide" style="cursor:pointer"><div class="muted" style="margin-bottom:8px">Model answer</div><div class="rows">';
-      e.pts.forEach(function (p, k) {
+      var hooks = [], pts = [];
+      e.pts.forEach(function (p) {
+        var sp = splitHook(p);
+        if (sp.hook) hooks.push(sp.hook);
+        if (sp.rest) pts.push(sp.rest);
+      });
+      hooks.forEach(function (hk) { h += hookLine(hk); });
+      pts.forEach(function (p, k) {
         h += '<div class="row" style="cursor:default;align-items:flex-start">'
           + '<span class="num" style="margin-right:10px">' + (k + 1) + "</span>"
           + '<span class="rt"><span class="rname" style="font-weight:400;white-space:normal;line-height:1.5">' + esc(p) + "</span></span></div>";
@@ -693,7 +714,9 @@
         + '<span class="askq en">' + nl2br(a.q) + "</span></div>";
       if (op[k]) {
         // tap the answer to put it away again
-        h += '<div class="ansbox tappable" data-act="hideans" data-k="' + k + '">' + nl2br(a.a) + "</div>";
+        var ah = splitHook(a.a);
+        h += '<div class="ansbox tappable" data-act="hideans" data-k="' + k + '">'
+          + hookLine(ah.hook) + nl2br(ah.rest) + "</div>";
         if (a.note) h += '<div class="note">' + nl2br(a.note) + "</div>";
       } else {
         h += '<button class="reveal" data-act="reveal" data-k="' + k + '">Show answer</button>';
