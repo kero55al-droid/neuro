@@ -45,7 +45,9 @@
   function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   var LS_SEEN = "neuro.caseseen.v1";
+  var LS_CURRENT = "neuro.casecurrent.v1";
   var caseSeen = readJSON(LS_SEEN, {});
+  var caseCurrent = readJSON(LS_CURRENT, {});
 
   var wrong = readJSON(LS_WRONG, {});
   function wrongIds() { return Object.keys(wrong).filter(function (k) { return byId[k]; }); }
@@ -567,16 +569,29 @@
     writeJSON(LS_SEEN, caseSeen);
   }
 
-  // deal one case the user has not seen yet in this branch; {done:true} when the round is over
+  // the case he was in the middle of, if any, otherwise a fresh one from the round
   function pickNextCase(branch) {
     var pool = casesIn(branch);
     if (!pool.length) return null;
+    var curId = caseCurrent[branch];
+    if (curId) {
+      var cur = pool.filter(function (c) { return c.i === curId; })[0];
+      if (cur) return cur;
+    }
     var seen = seenList(branch);
     var left = pool.filter(function (c) { return seen.indexOf(c.i) < 0; });
     if (!left.length) return { done: true };
     var c = left[Math.floor(Math.random() * left.length)];
-    markCaseSeen(branch, c.i);
+    caseCurrent[branch] = c.i;
+    writeJSON(LS_CURRENT, caseCurrent);
     return c;
+  }
+
+  // only called when he actually finishes a case, which is what advances the round
+  function finishCase(branch, id) {
+    if (id) markCaseSeen(branch, id);
+    delete caseCurrent[branch];
+    writeJSON(LS_CURRENT, caseCurrent);
   }
 
   function screenCase(route) {
@@ -596,7 +611,8 @@
       return;
     }
     lastCase[route.branch] = c.i;
-    var roundPos = seenList(branch).length, roundTot = casesIn(branch).length;
+    var roundTot = casesIn(branch).length;
+    var roundPos = Math.min(seenList(branch).length + 1, roundTot);
     setBar("Case " + roundPos + " of " + roundTot, BRANCH[branchOf(c)] || "");
     setProgress(0, 0);
     caseShown = 0;
@@ -720,6 +736,8 @@
     if (act === "newround") {
       var nr = el.getAttribute("data-branch");
       resetCaseRound(nr);
+      delete caseCurrent[nr];
+      writeJSON(LS_CURRENT, caseCurrent);
       stack.pop();
       go({ n: "case", branch: nr });
       return;
@@ -727,6 +745,7 @@
     if (act === "leavecases") { stack = [{ n: "home" }]; history.pushState({ d: 1 }, ""); render(); window.scrollTo(0, 0); return; }
     if (act === "nextcase") {
       var br = el.getAttribute("data-branch");
+      finishCase(br, lastCase[br]);
       stack.pop();
       go({ n: "case", branch: br });
       return;
