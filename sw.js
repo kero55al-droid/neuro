@@ -1,5 +1,5 @@
 /* offline cache */
-var CACHE = "neuro-v41";
+var CACHE = "neuro-v42";
 var FILES = ["./", "index.html", "app.js", "data.js", "data2.js", "data3.js", "data4.js", "data5.js", "data6.js", "data7.js", "data8.js", "data9.js", "data10.js", "manifest.webmanifest"];
 
 self.addEventListener("install", function (e) {
