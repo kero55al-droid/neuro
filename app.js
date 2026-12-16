@@ -31,7 +31,7 @@
   EXAM.forEach(function (q) { byId[q.i] = q; });
   EXAMTOPICS.forEach(function (t) { topicById[t.id] = t; });
 
-  var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric", git: "GIT", hep: "Hepatology", card: "Cardiology", pulm: "Pulmonology", neph: "Nephrology", endo: "Endocrinology", imm: "Immunology", andro: "Andrology", hema: "Hematology" };
+  var BRANCH = { neuro: "Neuro", physical: "Physical", geriatric: "Geriatric", git: "GIT", hep: "Hepatology", card: "Cardiology", pulm: "Pulmonology", neph: "Nephrology", endo: "Endocrinology", imm: "Immunology", andro: "Andrology", hema: "Hematology", rheum: "Rheumatology" };
   function topicBranch(t) { return t.b || "neuro"; }
   function branchOf(c) { return c.b || "neuro"; }
 
